@@ -1,0 +1,285 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegisvmcore-windows-guest.schema.json",
+  "title": "AegisVMCore Phase 14 Windows Guest Compatibility Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "vmId",
+    "targetGuest",
+    "uefi",
+    "acpi",
+    "interruptsAndTimers",
+    "storage",
+    "network",
+    "display",
+    "bootDiagnostics",
+    "failureCapture"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aegisvmcore.windowsGuest.v0"
+    },
+    "vmId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "targetGuest": {
+      "enum": [
+        "windowsPe",
+        "windows10",
+        "windows11",
+        "windowsServer"
+      ]
+    },
+    "uefi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firmwareMode",
+        "firmwareCodePath",
+        "firmwareVarsPath",
+        "secureBootMode",
+        "bootManagerPath",
+        "requiresTpmForWindows11Research"
+      ],
+      "properties": {
+        "firmwareMode": {
+          "const": "uefiOnly"
+        },
+        "firmwareCodePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "firmwareVarsPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "secureBootMode": {
+          "enum": [
+            "disabledForEarlyResearch",
+            "microsoftUefiCaResearch",
+            "requiredLater"
+          ]
+        },
+        "bootManagerPath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "requiresTpmForWindows11Research": {
+          "type": "boolean"
+        }
+      }
+    },
+    "acpi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requiredTables",
+        "validateChecksums",
+        "validateMadtTopology",
+        "validatePciOsc"
+      ],
+      "properties": {
+        "requiredTables": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "RSDP",
+              "XSDT",
+              "FADT",
+              "DSDT",
+              "MADT",
+              "HPET",
+              "MCFG",
+              "SSDT",
+              "SMBIOS"
+            ]
+          }
+        },
+        "validateChecksums": {
+          "type": "boolean"
+        },
+        "validateMadtTopology": {
+          "type": "boolean"
+        },
+        "validatePciOsc": {
+          "type": "boolean"
+        }
+      }
+    },
+    "interruptsAndTimers": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initialInterruptMode",
+        "x2ApicEnabled",
+        "timerSources"
+      ],
+      "properties": {
+        "initialInterruptMode": {
+          "enum": [
+            "xApicFirst",
+            "x2ApicResearch",
+            "hypervSynicResearch"
+          ]
+        },
+        "x2ApicEnabled": {
+          "type": "boolean"
+        },
+        "timerSources": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "acpiPmTimer",
+              "hpet",
+              "localApicTimer",
+              "tscDeadlineResearch",
+              "hypervSyntheticTimerResearch"
+            ]
+          }
+        }
+      }
+    },
+    "storage": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initialController",
+        "bootableWithoutExtraDriver",
+        "virtioDriverIsoPath"
+      ],
+      "properties": {
+        "initialController": {
+          "enum": [
+            "ahciSataFallback",
+            "nvmeResearch",
+            "virtioScsiWithDriverIso",
+            "virtioBlkWithDriverIso"
+          ]
+        },
+        "bootableWithoutExtraDriver": {
+          "type": "boolean"
+        },
+        "virtioDriverIsoPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initialAdapter",
+        "networkOptionalForFirstBoot",
+        "virtioDriverIsoPath"
+      ],
+      "properties": {
+        "initialAdapter": {
+          "enum": [
+            "none",
+            "e1000Fallback",
+            "virtioNetWithDriverIso",
+            "hypervSyntheticNetResearch"
+          ]
+        },
+        "networkOptionalForFirstBoot": {
+          "type": "boolean"
+        },
+        "virtioDriverIsoPath": {
+          "type": [
+            "string",
+            "null"
+          ]
+        }
+      }
+    },
+    "display": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "initialAdapter",
+        "width",
+        "height",
+        "captureBlankScreen"
+      ],
+      "properties": {
+        "initialAdapter": {
+          "enum": [
+            "uefiGopFramebuffer",
+            "basicVgaFallback",
+            "virtioGpuResearch",
+            "dxBackedSyntheticResearch"
+          ]
+        },
+        "width": {
+          "type": "integer",
+          "minimum": 640,
+          "maximum": 7680
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 480,
+          "maximum": 4320
+        },
+        "captureBlankScreen": {
+          "type": "boolean"
+        }
+      }
+    },
+    "bootDiagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "firmwareLogging",
+        "bootStageLogging",
+        "kernelDebugResearch",
+        "bootlogResearch"
+      ],
+      "properties": {
+        "firmwareLogging": {
+          "type": "boolean"
+        },
+        "bootStageLogging": {
+          "type": "boolean"
+        },
+        "kernelDebugResearch": {
+          "type": "boolean"
+        },
+        "bootlogResearch": {
+          "type": "boolean"
+        }
+      }
+    },
+    "failureCapture": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "captureBugcheckCode",
+        "captureBugcheckParameters",
+        "captureRecentDeviceEvents",
+        "maxBootFailuresBeforeStop"
+      ],
+      "properties": {
+        "captureBugcheckCode": {
+          "type": "boolean"
+        },
+        "captureBugcheckParameters": {
+          "type": "boolean"
+        },
+        "captureRecentDeviceEvents": {
+          "type": "boolean"
+        },
+        "maxBootFailuresBeforeStop": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      }
+    }
+  }
+}

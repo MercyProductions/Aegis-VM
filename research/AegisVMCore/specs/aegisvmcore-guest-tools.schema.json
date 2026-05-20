@@ -1,0 +1,295 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegisvmcore-guest-tools.schema.json",
+  "title": "AegisVMCore Phase 13 Guest Tools Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "vmId",
+    "enabled",
+    "agent",
+    "channel",
+    "heartbeat",
+    "sharedFolders",
+    "clipboard",
+    "timeSync",
+    "powerCommands",
+    "security"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aegisvmcore.guestTools.v0"
+    },
+    "vmId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "enabled": {
+      "type": "boolean"
+    },
+    "agent": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "name",
+        "version",
+        "supportedGuests",
+        "features"
+      ],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1
+        },
+        "supportedGuests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "features": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "heartbeat",
+              "guestInfo",
+              "timeSync",
+              "gracefulPower",
+              "clipboardText",
+              "sharedFolders",
+              "guestIpDetection",
+              "osDetection",
+              "screenResizeResearch",
+              "dragDropResearch"
+            ]
+          }
+        }
+      }
+    },
+    "channel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "guestDevicePath",
+        "hostEndpoint",
+        "queueDepth"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "virtioSerial",
+            "vsockResearch",
+            "sharedMemoryResearch"
+          ]
+        },
+        "guestDevicePath": {
+          "type": "string",
+          "minLength": 1
+        },
+        "hostEndpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "queueDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        }
+      }
+    },
+    "heartbeat": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intervalSeconds",
+        "timeoutSeconds",
+        "missedHeartbeatLimit"
+      ],
+      "properties": {
+        "intervalSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "timeoutSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 900
+        },
+        "missedHeartbeatLimit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 20
+        }
+      }
+    },
+    "sharedFolders": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "enabled",
+          "hostPath",
+          "guestMountPoint",
+          "permission",
+          "maxTransferBytes"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "hostPath": {
+            "type": "string",
+            "minLength": 1
+          },
+          "guestMountPoint": {
+            "type": "string",
+            "minLength": 1
+          },
+          "permission": {
+            "enum": [
+              "disabled",
+              "readOnly",
+              "readWrite"
+            ]
+          },
+          "maxTransferBytes": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "deniedNamePatterns": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "clipboard": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "textOnly",
+        "maxPayloadBytes",
+        "requireUserGesture",
+        "redactPayloadsInLogs"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "disabled",
+            "hostToGuest",
+            "guestToHost",
+            "bidirectional"
+          ]
+        },
+        "textOnly": {
+          "type": "boolean"
+        },
+        "maxPayloadBytes": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1048576
+        },
+        "requireUserGesture": {
+          "type": "boolean"
+        },
+        "redactPayloadsInLogs": {
+          "type": "boolean"
+        }
+      }
+    },
+    "timeSync": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "maxAllowedSkewMs",
+        "stepOnBoot",
+        "slewDuringRuntime"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "maxAllowedSkewMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600000
+        },
+        "stepOnBoot": {
+          "type": "boolean"
+        },
+        "slewDuringRuntime": {
+          "type": "boolean"
+        }
+      }
+    },
+    "powerCommands": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "kind",
+          "timeoutSeconds",
+          "requiresAck"
+        ],
+        "properties": {
+          "kind": {
+            "enum": [
+              "shutdown",
+              "reboot"
+            ]
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 900
+          },
+          "requiresAck": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "requiresExplicitPerVmEnablement",
+        "defaultSharedFolderPermission",
+        "logPayloadContents"
+      ],
+      "properties": {
+        "requiresExplicitPerVmEnablement": {
+          "type": "boolean"
+        },
+        "defaultSharedFolderPermission": {
+          "enum": [
+            "disabled",
+            "readOnly",
+            "readWrite"
+          ]
+        },
+        "logPayloadContents": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,335 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegisvmcore-reliability.schema.json",
+  "title": "AegisVMCore Phase 16 Reliability Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "vmId",
+    "profiler",
+    "vmExitAnalytics",
+    "resourceMonitor",
+    "latencyTracking",
+    "stressTests",
+    "watchdogs",
+    "crashReports",
+    "leakDetection",
+    "reports"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aegisvmcore.reliability.v0"
+    },
+    "vmId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "profiler": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "sampleIntervalMs",
+        "highFrequencyExitSampling",
+        "exportFormats"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "sampleIntervalMs": {
+          "type": "integer",
+          "minimum": 100,
+          "maximum": 60000
+        },
+        "highFrequencyExitSampling": {
+          "type": "boolean"
+        },
+        "exportFormats": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "jsonl",
+              "summaryJson",
+              "etlResearch",
+              "htmlResearch"
+            ]
+          }
+        }
+      }
+    },
+    "vmExitAnalytics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "windowSeconds",
+        "hotspotPercentThreshold",
+        "exitRateWarningPerSecond",
+        "maxHandlerTimeWarningUs"
+      ],
+      "properties": {
+        "windowSeconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3600
+        },
+        "hotspotPercentThreshold": {
+          "type": "number",
+          "minimum": 1,
+          "maximum": 100
+        },
+        "exitRateWarningPerSecond": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "maxHandlerTimeWarningUs": {
+          "type": "number",
+          "minimum": 1
+        }
+      }
+    },
+    "resourceMonitor": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trackHostCpu",
+        "trackVmProcessCpu",
+        "trackWorkingSet",
+        "trackDiskIo",
+        "trackNetworkIo",
+        "trackDisplayLatency",
+        "trackGuestReports"
+      ],
+      "properties": {
+        "trackHostCpu": {
+          "type": "boolean"
+        },
+        "trackVmProcessCpu": {
+          "type": "boolean"
+        },
+        "trackWorkingSet": {
+          "type": "boolean"
+        },
+        "trackDiskIo": {
+          "type": "boolean"
+        },
+        "trackNetworkIo": {
+          "type": "boolean"
+        },
+        "trackDisplayLatency": {
+          "type": "boolean"
+        },
+        "trackGuestReports": {
+          "type": "boolean"
+        }
+      }
+    },
+    "latencyTracking": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "channel",
+          "p95WarningMs",
+          "p99FailureMs"
+        ],
+        "properties": {
+          "channel": {
+            "enum": [
+              "diskRead",
+              "diskWrite",
+              "networkTx",
+              "networkRx",
+              "displayPresent",
+              "inputInject",
+              "snapshotRestore",
+              "vmStart",
+              "vmStop"
+            ]
+          },
+          "p95WarningMs": {
+            "type": "number",
+            "minimum": 0
+          },
+          "p99FailureMs": {
+            "type": "number",
+            "minimum": 0
+          }
+        }
+      }
+    },
+    "stressTests": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "kind",
+          "iterations",
+          "timeoutSeconds",
+          "enabled"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "kind": {
+            "enum": [
+              "repeatedBootShutdown",
+              "snapshotRestoreLoop",
+              "diskIoPressure",
+              "networkLatencySweep",
+              "displayResizeLoop",
+              "guestToolsHeartbeatLoss",
+              "crashRecoveryLoop"
+            ]
+          },
+          "iterations": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "watchdogs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "condition",
+          "timeoutSeconds",
+          "action",
+          "enabled"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "condition": {
+            "enum": [
+              "noHeartbeat",
+              "vcpuNoProgress",
+              "storageQueueStalled",
+              "networkQueueStalled",
+              "displayNoPresent",
+              "processExited",
+              "memoryGrowthExceeded",
+              "deadlockSuspected"
+            ]
+          },
+          "timeoutSeconds": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "action": {
+            "enum": [
+              "recordWarning",
+              "captureDiagnostics",
+              "requestGracefulStop",
+              "forceStopAfterTimeout",
+              "blockRestartUntilReviewed"
+            ]
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "crashReports": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "includeRecentEvents",
+        "includeMetricsSummary",
+        "includeScreenshots",
+        "includeRawGuestMemory"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "includeRecentEvents": {
+          "type": "boolean"
+        },
+        "includeMetricsSummary": {
+          "type": "boolean"
+        },
+        "includeScreenshots": {
+          "type": "boolean"
+        },
+        "includeRawGuestMemory": {
+          "const": false
+        }
+      }
+    },
+    "leakDetection": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "workingSetWarningBytes",
+        "handleWarningCount",
+        "runtimeFolderWarningBytes"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "workingSetWarningBytes": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "handleWarningCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "runtimeFolderWarningBytes": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "reports": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "generateAfterStressRun",
+        "generateAfterCrash",
+        "retainLastCount",
+        "redactSensitiveData"
+      ],
+      "properties": {
+        "generateAfterStressRun": {
+          "type": "boolean"
+        },
+        "generateAfterCrash": {
+          "type": "boolean"
+        },
+        "retainLastCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1000
+        },
+        "redactSensitiveData": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "version": "0.18.0-alpha.1",
+  "channel": "alpha",
+  "releaseDateUtc": "2026-05-19T00:00:00Z",
+  "highlights": [
+    "Added productization architecture.",
+    "Added license and feature flag contracts.",
+    "Added user documentation structure and support workflow design."
+  ],
+  "fixes": [
+    "Support bundle policy now explicitly excludes disks, ISOs, and automatic uploads."
+  ],
+  "breakingChanges": [],
+  "knownIssues": [
+    "License signatures are schema-planned but not cryptographically validated yet.",
+    "Online account service is not implemented yet."
+  ],
+  "securityNotes": [
+    "Crash and support exports remain local and user-controlled."
+  ]
+}

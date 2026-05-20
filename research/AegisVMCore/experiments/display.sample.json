@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "aegisvmcore.display.v0",
+  "vmId": "vm.display-lab",
+  "adapter": {
+    "model": "ramFramebuffer",
+    "fallbackModels": [
+      "uefiGopFramebuffer",
+      "basicVgaFallback",
+      "virtioGpu2d"
+    ],
+    "enableVirtioGpu2d": false,
+    "enable3dAcceleration": false
+  },
+  "framebuffer": {
+    "width": 1024,
+    "height": 768,
+    "format": "bgra32",
+    "bytesPerPixel": 4,
+    "strideBytes": 4096,
+    "guestPhysicalAddress": "0xE0000000",
+    "dirtyTrackingEnabled": true
+  },
+  "outputs": [
+    {
+      "id": "scanout0",
+      "scanoutIndex": 0,
+      "enabled": true,
+      "width": 1024,
+      "height": 768,
+      "refreshRateHz": 60,
+      "scalingMode": "fit"
+    }
+  ],
+  "rendering": {
+    "hostBackend": "direct3d11",
+    "uploadStrategy": "dirtyRectTextureUpload",
+    "presentVsync": true,
+    "coalesceDirtyRectangles": true
+  },
+  "input": {
+    "captureKeyboard": true,
+    "captureMouse": true,
+    "pointerMode": "absolute",
+    "releaseShortcut": "RightCtrl",
+    "clipboardAware": true
+  },
+  "resize": {
+    "policy": "guestConfirms",
+    "minWidth": 640,
+    "minHeight": 480,
+    "maxWidth": 3840,
+    "maxHeight": 2160
+  },
+  "fallbackConsole": {
+    "serialEnabled": true,
+    "serialPort": "COM1",
+    "textModeFallback": true
+  },
+  "diagnostics": {
+    "trackFrameRate": true,
+    "trackDirtyRectangles": true,
+    "trackPresentLatency": true,
+    "trackInputEvents": true,
+    "trackFallbackActivation": true
+  }
+}

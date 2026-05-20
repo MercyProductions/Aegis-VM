@@ -1,0 +1,168 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegisvmcore-network.schema.json",
+  "title": "AegisVMCore Phase 12 Network Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "vmId",
+    "mode",
+    "nic",
+    "dhcp",
+    "dns",
+    "portForwards",
+    "trafficLogging"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aegisvmcore.network.v0"
+    },
+    "vmId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "mode": {
+      "enum": [
+        "nat",
+        "hostOnly",
+        "isolatedLab"
+      ]
+    },
+    "nic": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "model",
+        "macAddress",
+        "mtu",
+        "queueDepth"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "model": {
+          "enum": [
+            "virtioNet",
+            "e1000Research",
+            "aegisSynthetic"
+          ]
+        },
+        "macAddress": {
+          "type": "string",
+          "pattern": "^([0-9A-Fa-f]{2}:){5}[0-9A-Fa-f]{2}$"
+        },
+        "mtu": {
+          "type": "integer",
+          "minimum": 576,
+          "maximum": 9000
+        },
+        "queueDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4096
+        }
+      }
+    },
+    "dhcp": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "serverAddress",
+        "leaseStart",
+        "leaseEnd"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "serverAddress": {
+          "type": "string"
+        },
+        "leaseStart": {
+          "type": "string"
+        },
+        "leaseEnd": {
+          "type": "string"
+        }
+      }
+    },
+    "dns": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "forwardingEnabled",
+        "guestResolverAddress",
+        "blockInIsolatedMode"
+      ],
+      "properties": {
+        "forwardingEnabled": {
+          "type": "boolean"
+        },
+        "guestResolverAddress": {
+          "type": "string"
+        },
+        "blockInIsolatedMode": {
+          "type": "boolean"
+        }
+      }
+    },
+    "portForwards": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "protocol",
+          "hostAddress",
+          "hostPort",
+          "guestAddress",
+          "guestPort",
+          "enabled"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "protocol": {
+            "enum": [
+              "tcp",
+              "udp"
+            ]
+          },
+          "hostAddress": {
+            "type": "string"
+          },
+          "hostPort": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "guestAddress": {
+            "type": "string"
+          },
+          "guestPort": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 65535
+          },
+          "enabled": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "trafficLogging": {
+      "enum": [
+        "off",
+        "flowSummary",
+        "verboseLabDiagnostics"
+      ]
+    }
+  }
+}
+

@@ -1,0 +1,143 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegisvmcore-storage.schema.json",
+  "title": "AegisVMCore Phase 11 Storage Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "vmId",
+    "controller",
+    "disks",
+    "snapshots"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aegisvmcore.storage.v0"
+    },
+    "vmId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "controller": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "model",
+        "queueDepth",
+        "queuePolicy"
+      ],
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "model": {
+          "enum": [
+            "virtio-blk-research",
+            "aegis-raw-block"
+          ]
+        },
+        "queueDepth": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 1024
+        },
+        "queuePolicy": {
+          "enum": [
+            "ordered-single-queue",
+            "future-multiqueue"
+          ]
+        }
+      }
+    },
+    "disks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "path",
+          "format",
+          "virtualSizeBytes",
+          "logicalBlockSize",
+          "accessMode",
+          "cachePolicy",
+          "requiresExclusiveWrite"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "path": {
+            "type": "string"
+          },
+          "format": {
+            "enum": [
+              "raw",
+              "qcow2",
+              "aegisSparseV0"
+            ]
+          },
+          "virtualSizeBytes": {
+            "type": "integer",
+            "minimum": 512
+          },
+          "logicalBlockSize": {
+            "enum": [
+              512,
+              4096
+            ]
+          },
+          "accessMode": {
+            "enum": [
+              "readOnly",
+              "readWrite"
+            ]
+          },
+          "cachePolicy": {
+            "enum": [
+              "writeThrough",
+              "writeBack",
+              "unsafeTestingOnly"
+            ]
+          },
+          "requiresExclusiveWrite": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "snapshots": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "mode",
+        "metadataPath",
+        "offlineRestoreOnly"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "mode": {
+          "enum": [
+            "metadataOnly",
+            "fullCopy",
+            "futureCopyOnWrite"
+          ]
+        },
+        "metadataPath": {
+          "type": "string"
+        },
+        "offlineRestoreOnly": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}
+

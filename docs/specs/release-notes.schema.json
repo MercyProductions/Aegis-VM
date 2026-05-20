@@ -1,0 +1,41 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisvm.local/schemas/release-notes.schema.json",
+  "title": "AegisVM Release Notes",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["version", "channel", "releaseDateUtc", "highlights", "fixes", "knownIssues"],
+  "properties": {
+    "version": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["dev", "alpha", "beta", "stable", "lts"]
+    },
+    "releaseDateUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "highlights": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "fixes": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "breakingChanges": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "knownIssues": {
+      "type": "array",
+      "items": { "type": "string" }
+    },
+    "securityNotes": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

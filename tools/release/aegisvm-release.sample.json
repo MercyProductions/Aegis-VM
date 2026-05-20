@@ -1,0 +1,110 @@
+{
+  "productId": "aegisvm.desktop",
+  "version": "0.17.0-beta.8",
+  "channel": "beta",
+  "minimumWindowsBuild": 22000,
+  "artifacts": [
+    {
+      "id": "aegisvm-portable-win-x64",
+      "kind": "portable-zip",
+      "path": "artifacts/portable/AegisVM-0.17.0-beta.8-beta-win-x64.zip",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "signed": false,
+      "requiredFiles": [
+        "AegisVM.Desktop.exe",
+        "portable.aegisvm"
+      ]
+    },
+    {
+      "id": "aegisvm-msix",
+      "kind": "msix",
+      "path": "artifacts/installers/AegisVM-0.17.0-beta.8-beta.msix",
+      "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+      "signed": false,
+      "requiredFiles": [
+        "AppxManifest.xml",
+        "AppxBlockMap.xml",
+        "AppxSignature.p7x"
+      ]
+    }
+  ],
+  "dependencies": [
+    {
+      "id": "qemu-system-x86_64",
+      "kind": "qemu",
+      "required": true,
+      "probe": "qemu-system-x86_64.exe exists in configured backend folder, AEGISVM_QEMU_HOME, or PATH",
+      "repair": "Prompt the user to select or install a QEMU distribution.",
+      "mayInstallAutomatically": false
+    },
+    {
+      "id": "qemu-img",
+      "kind": "qemu-img",
+      "required": true,
+      "probe": "qemu-img.exe exists in configured backend folder, AEGISVM_QEMU_HOME, or PATH",
+      "repair": "Prompt the user to select or install a QEMU distribution.",
+      "mayInstallAutomatically": false
+    },
+    {
+      "id": "ovmf",
+      "kind": "ovmf",
+      "required": false,
+      "probe": "OVMF firmware exists in configured firmware folder.",
+      "repair": "Warn that UEFI guests need firmware before launch.",
+      "mayInstallAutomatically": false
+    },
+    {
+      "id": "aegisvmcore-driver",
+      "kind": "driver-future",
+      "required": false,
+      "probe": "Future signed driver package exists and is explicitly enabled.",
+      "repair": "Keep experimental drivers out of production install flow.",
+      "mayInstallAutomatically": false
+    }
+  ],
+  "update": {
+    "policy": "notify-only",
+    "manifestUri": "https://updates.example.invalid/aegisvm/beta/appinstaller",
+    "fallbackUris": [],
+    "blocksVmStartWhileUpdating": true,
+    "allowsRollback": true
+  },
+  "migrations": [
+    {
+      "id": "add-release-folders",
+      "fromSchema": 1,
+      "toSchema": 2,
+      "backupBeforeRun": true,
+      "validation": [
+        "Profiles still deserialize.",
+        "QEMU launch previews remain equivalent."
+      ]
+    }
+  ],
+  "uninstall": {
+    "preserveVmDataByDefault": true,
+    "requiresRunningVmCheck": true,
+    "removesDriversAutomatically": false,
+    "cleanupPaths": [
+      "%LOCALAPPDATA%/AegisVM/release",
+      "%LOCALAPPDATA%/AegisVM/updates"
+    ]
+  },
+  "supportBundle": {
+    "includes": [
+      "logs",
+      "diagnostics",
+      "profiles",
+      "settings.json"
+    ],
+    "excludes": [
+      "disks/**",
+      "vms/**/disks/**",
+      "*.iso",
+      "*.qcow2",
+      "*.raw",
+      "*.vhdx"
+    ],
+    "uploadAllowedByDefault": false
+  }
+}

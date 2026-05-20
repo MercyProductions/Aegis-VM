@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/controller/">
+    <Project Path="controller/src/AegisVMCore.Controller/AegisVMCore.Controller.csproj" />
+  </Folder>
+  <Folder Name="/harness/">
+    <Project Path="harness/src/AegisVMCore.Harness/AegisVMCore.Harness.csproj" />
+  </Folder>
+</Solution>
+

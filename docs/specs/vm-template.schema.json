@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/vm-template.schema.json",
+  "title": "AegisVM Template",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "osType",
+    "preset",
+    "cpuCount",
+    "memoryMb",
+    "diskGb",
+    "firmwareMode",
+    "storageController",
+    "networkAdapter",
+    "gpuMode"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "osType": {
+      "type": "string",
+      "enum": [
+        "windows11",
+        "windows10",
+        "ubuntu",
+        "debian",
+        "fedora",
+        "otherLinux",
+        "other"
+      ]
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "lowResource",
+        "balanced",
+        "performance",
+        "developerMode",
+        "gamingTestMode"
+      ]
+    },
+    "cpuCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+    },
+    "memoryMb": {
+      "type": "integer",
+      "minimum": 512
+    },
+    "diskGb": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "firmwareMode": {
+      "type": "string",
+      "enum": [
+        "uefi",
+        "bios"
+      ]
+    },
+    "storageController": {
+      "type": "string",
+      "enum": [
+        "nvme",
+        "sata",
+        "virtioScsi",
+        "virtioBlock"
+      ]
+    },
+    "networkAdapter": {
+      "type": "string",
+      "enum": [
+        "e1000",
+        "virtioNet",
+        "rtl8139",
+        "vmXnet3"
+      ]
+    },
+    "gpuMode": {
+      "type": "string",
+      "enum": [
+        "basic",
+        "virtioGpu",
+        "qxl",
+        "ramFb",
+        "passthroughFuture"
+      ]
+    },
+    "notes": {
+      "type": "string"
+    }
+  }
+}

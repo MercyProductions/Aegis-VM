@@ -1,0 +1,16 @@
+{
+  "schemaVersion": "aegisvmcore.firmware.v0",
+  "bootMode": "uefi",
+  "firmwareCodePath": "C:\\Path\\To\\OVMF_CODE.fd",
+  "firmwareVarsTemplatePath": "C:\\Path\\To\\OVMF_VARS.fd",
+  "firmwareVarsWorkingPath": "C:\\Path\\To\\AegisVMCore\\work\\OVMF_VARS.phase8.fd",
+  "guestMemoryMb": 512,
+  "machineModel": "aegis-q35-research",
+  "bootDevices": [
+    "shell"
+  ],
+  "enableSerialLog": true,
+  "enableDebugIoPort": true,
+  "readOnlyFirmwareCode": true
+}
+

@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegisvmcore-firmware-config.schema.json",
+  "title": "AegisVMCore Phase 8 Firmware Experiment Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "bootMode",
+    "firmwareCodePath",
+    "guestMemoryMb",
+    "machineModel",
+    "bootDevices",
+    "enableSerialLog",
+    "enableDebugIoPort",
+    "readOnlyFirmwareCode"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aegisvmcore.firmware.v0"
+    },
+    "bootMode": {
+      "enum": [
+        "uefi",
+        "bios"
+      ]
+    },
+    "firmwareCodePath": {
+      "type": "string",
+      "description": "Path to OVMF_CODE.fd or another firmware code image."
+    },
+    "firmwareVarsTemplatePath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Optional path to OVMF_VARS.fd template."
+    },
+    "firmwareVarsWorkingPath": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Per-experiment writable copy of firmware variable storage."
+    },
+    "guestMemoryMb": {
+      "type": "integer",
+      "minimum": 128,
+      "maximum": 4096
+    },
+    "machineModel": {
+      "type": "string",
+      "enum": [
+        "aegis-q35-research",
+        "aegis-i440fx-research",
+        "aegis-minimal-uefi"
+      ]
+    },
+    "bootDevices": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "string",
+        "enum": [
+          "cdrom",
+          "disk",
+          "network",
+          "shell"
+        ]
+      }
+    },
+    "enableSerialLog": {
+      "type": "boolean"
+    },
+    "enableDebugIoPort": {
+      "type": "boolean"
+    },
+    "readOnlyFirmwareCode": {
+      "type": "boolean"
+    }
+  }
+}
+

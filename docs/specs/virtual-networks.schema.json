@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/virtual-networks.schema.json",
+  "title": "AegisVM Virtual Network Profiles",
+  "type": "array",
+  "items": {
+    "$ref": "#/$defs/virtualNetwork"
+  },
+  "$defs": {
+    "virtualNetwork": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "kind",
+        "subnetCidr",
+        "hostBindAddress",
+        "dhcpEnabled",
+        "dnsEnabled",
+        "isDefault"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "nat",
+            "hostOnly",
+            "isolatedLab",
+            "bridged"
+          ]
+        },
+        "subnetCidr": {
+          "type": "string"
+        },
+        "bridgeAdapterName": {
+          "type": "string"
+        },
+        "hostOnlyAdapterName": {
+          "type": "string"
+        },
+        "hostBindAddress": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "dhcpEnabled": {
+          "type": "boolean"
+        },
+        "dnsEnabled": {
+          "type": "boolean"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "isDefault": {
+          "type": "boolean"
+        },
+        "portForwards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/portForward"
+          }
+        },
+        "firewallNotes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "createdAt": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "portForward": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "protocol",
+        "hostAddress",
+        "hostPort",
+        "guestAddress",
+        "guestPort",
+        "enabled"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "protocol": {
+          "type": "string",
+          "enum": [
+            "tcp",
+            "udp"
+          ]
+        },
+        "hostAddress": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "hostPort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "guestAddress": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "guestPort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

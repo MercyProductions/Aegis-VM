@@ -1,0 +1,73 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/performance-profile.schema.json",
+  "title": "AegisVM Performance Profile",
+  "type": "object",
+  "required": [
+    "preset",
+    "displayName",
+    "summary",
+    "recommendedCpuCount",
+    "recommendedMemoryMb",
+    "diskCacheMode",
+    "accelerationMode",
+    "allowTcgFallback",
+    "changes"
+  ],
+  "properties": {
+    "preset": {
+      "type": "string",
+      "enum": [
+        "lowResource",
+        "balanced",
+        "performance",
+        "developerMode",
+        "gamingTestMode"
+      ]
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1
+    },
+    "summary": {
+      "type": "string"
+    },
+    "recommendedCpuCount": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 64
+    },
+    "recommendedMemoryMb": {
+      "type": "integer",
+      "minimum": 512
+    },
+    "diskCacheMode": {
+      "type": "string",
+      "enum": [
+        "writeback",
+        "writethrough",
+        "none",
+        "unsafe"
+      ]
+    },
+    "accelerationMode": {
+      "type": "string",
+      "enum": [
+        "auto",
+        "whpx",
+        "tcg",
+        "hyperV",
+        "native"
+      ]
+    },
+    "allowTcgFallback": {
+      "type": "boolean"
+    },
+    "changes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

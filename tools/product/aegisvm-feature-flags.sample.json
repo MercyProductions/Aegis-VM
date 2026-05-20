@@ -1,0 +1,32 @@
+{
+  "schemaVersion": "1.0",
+  "flags": [
+    {
+      "key": "ui.help-center",
+      "description": "Show the in-app help center entry point.",
+      "defaultEnabled": true,
+      "stage": "public-preview",
+      "scope": "all-users",
+      "tiers": ["Community", "Pro", "Workstation", "Enterprise", "Internal"],
+      "safetyRules": ["Help content must be available offline."]
+    },
+    {
+      "key": "support.issue-draft",
+      "description": "Enable guided support issue draft generation.",
+      "defaultEnabled": true,
+      "stage": "public-preview",
+      "scope": "all-users",
+      "tiers": ["Community", "Pro", "Workstation", "Enterprise", "Internal"],
+      "safetyRules": ["No automatic upload.", "Show support bundle contents before export."]
+    },
+    {
+      "key": "license.offline-file",
+      "description": "Enable offline signed license file validation.",
+      "defaultEnabled": false,
+      "stage": "beta",
+      "scope": "license-tier",
+      "tiers": ["Enterprise", "Internal"],
+      "safetyRules": ["Require signature validation before enabling paid entitlements."]
+    }
+  ]
+}

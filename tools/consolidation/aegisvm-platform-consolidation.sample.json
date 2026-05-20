@@ -1,0 +1,235 @@
+{
+  "schemaVersion": "1.0",
+  "architectureAudit": [
+    {
+      "area": "Architecture",
+      "status": "pass",
+      "finding": "Core, backend, host, and desktop responsibilities are separated.",
+      "requiredAction": "Keep UI dependent on host/controller APIs."
+    },
+    {
+      "area": "AegisVMCore",
+      "status": "warning",
+      "finding": "Native hypervisor work is isolated research.",
+      "requiredAction": "Keep native execution behind migration gates."
+    }
+  ],
+  "threatModel": [
+    {
+      "id": "guest-escape",
+      "category": "GuestEscape",
+      "severity": "critical",
+      "boundary": "GuestVm",
+      "scenario": "Guest attempts to escape through device emulation or native hypervisor bugs.",
+      "mitigations": [
+        "Gate native device model.",
+        "Disable passthrough by default.",
+        "Constrain guest tools."
+      ],
+      "verification": [
+        "device fuzz tests",
+        "driver unload tests"
+      ]
+    },
+    {
+      "id": "plugin-abuse",
+      "category": "PluginAbuse",
+      "severity": "high",
+      "boundary": "Plugin",
+      "scenario": "Plugin modifies VMs or exports data without consent.",
+      "mitigations": [
+        "Default deny permissions.",
+        "Require signed plugins for sensitive permissions."
+      ],
+      "verification": [
+        "plugin manifest validation",
+        "permission audit"
+      ]
+    }
+  ],
+  "driverSafetyChecklist": [
+    {
+      "id": "no-silent-driver",
+      "status": "pass",
+      "requirement": "Installer must not silently install kernel components.",
+      "evidence": "Release plan excludes AegisVMCore from production installer.",
+      "releaseGate": "Required for all releases."
+    },
+    {
+      "id": "crash-safe-unload",
+      "status": "warning",
+      "requirement": "Driver unload must leave virtualization state clean.",
+      "evidence": "Research checklist exists; long-run proof pending.",
+      "releaseGate": "Blocks native hypervisor promotion."
+    }
+  ],
+  "isolationModel": [
+    {
+      "id": "support-bundle-boundary",
+      "boundary": "SupportBundle",
+      "rule": "Support bundles exclude disks and ISOs by default.",
+      "enforcement": [
+        "export exclusions",
+        "bundle manifest"
+      ],
+      "evidence": [
+        "support export test"
+      ]
+    }
+  ],
+  "pluginPermissionRules": [
+    {
+      "permission": "ReadVmMetadata",
+      "defaultAllowed": true,
+      "requiresUserConsent": false,
+      "requiresSignedPlugin": false,
+      "scope": "Read VM names, IDs, guest OS labels, and state.",
+      "denyWhen": [
+        "user disables plugin"
+      ]
+    },
+    {
+      "permission": "DiskManagement",
+      "defaultAllowed": false,
+      "requiresUserConsent": true,
+      "requiresSignedPlugin": true,
+      "scope": "Create, resize, compact, clone, attach, or detach disks.",
+      "denyWhen": [
+        "VM running",
+        "plugin unsigned"
+      ]
+    },
+    {
+      "permission": "NativeDriverAccess",
+      "defaultAllowed": false,
+      "requiresUserConsent": true,
+      "requiresSignedPlugin": true,
+      "scope": "Request native driver operations.",
+      "denyWhen": [
+        "driver not signed",
+        "stable channel"
+      ]
+    }
+  ],
+  "backendFallbackPolicy": [
+    {
+      "id": "qemu-baseline-required",
+      "mode": "Hybrid",
+      "requiresQemuFallback": true,
+      "triggerConditions": [
+        "native route warning",
+        "regression threshold exceeded"
+      ],
+      "recoveryActions": [
+        "disable native route",
+        "restart through QEMU when safe"
+      ]
+    }
+  ],
+  "configMigrationPolicy": [
+    {
+      "id": "versioned-json",
+      "backupBeforeRun": true,
+      "supportsDryRun": true,
+      "requiresSchemaVersion": true,
+      "validationRules": [
+        "schema version must be present",
+        "backup created before write"
+      ]
+    }
+  ],
+  "crashFailureResponsePolicy": [
+    {
+      "id": "native-crash",
+      "failureType": "Native subsystem crash",
+      "immediateActions": [
+        "disable native route",
+        "switch to fallback recovery"
+      ],
+      "evidenceToCapture": [
+        "route table",
+        "regression report"
+      ],
+      "userVisibleOutcome": [
+        "Show native route disabled state"
+      ]
+    }
+  ],
+  "releaseQualityGates": [
+    {
+      "id": "builds-pass",
+      "status": "pass",
+      "gate": "Main and research solutions build.",
+      "requiredEvidence": [
+        "dotnet build AegisVM.slnx -m:1"
+      ],
+      "blocksStableRelease": true
+    },
+    {
+      "id": "signed-release",
+      "status": "warning",
+      "gate": "Production signing is configured.",
+      "requiredEvidence": [
+        "signed package",
+        "signed manifest"
+      ],
+      "blocksStableRelease": true
+    }
+  ],
+  "testingMatrix": [
+    {
+      "id": "backend-hybrid",
+      "layer": "Backend",
+      "scenario": "Hybrid route readiness and fallback.",
+      "requiredModes": [
+        "Hybrid",
+        "FallbackRecovery"
+      ],
+      "evidence": [
+        "backend migration report"
+      ]
+    }
+  ],
+  "maintenancePlan": [
+    {
+      "id": "monthly-security",
+      "cadence": "Monthly",
+      "owner": "security owner",
+      "actions": [
+        "Review threat model.",
+        "Audit plugin permissions."
+      ]
+    }
+  ],
+  "roadmap": [
+    {
+      "horizon": "SixMonths",
+      "theme": "Hybrid backend maturity",
+      "goals": [
+        "lifecycle shadow controller",
+        "memory parity validator",
+        "fallback recovery UI"
+      ],
+      "exitCriteria": [
+        "At least two native shadow subsystems pass comparison suite."
+      ]
+    },
+    {
+      "horizon": "TwelveMonths",
+      "theme": "Native subsystem promotion",
+      "goals": [
+        "native device registry",
+        "AegisVMCore Linux boot reliability",
+        "signed driver path"
+      ],
+      "exitCriteria": [
+        "Native experimental mode runs isolated test profiles with recovery path."
+      ]
+    }
+  ],
+  "knownRemainingRisks": [
+    "AegisVMCore is not production-ready.",
+    "Production signing and update infrastructure are not configured.",
+    "Plugin API enforcement still needs implementation."
+  ]
+}

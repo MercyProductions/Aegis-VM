@@ -1,0 +1,111 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/performance-diagnostics.schema.json",
+  "title": "AegisVM Performance Diagnostics Report",
+  "type": "object",
+  "required": [
+    "vmId",
+    "vmName",
+    "preset",
+    "cpuCount",
+    "memoryMb",
+    "diskCacheMode",
+    "accelerationMode",
+    "allowTcgFallback",
+    "host",
+    "items"
+  ],
+  "properties": {
+    "vmId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "vmName": {
+      "type": "string"
+    },
+    "preset": {
+      "type": "string"
+    },
+    "cpuCount": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "memoryMb": {
+      "type": "integer",
+      "minimum": 512
+    },
+    "diskCacheMode": {
+      "type": "string"
+    },
+    "accelerationMode": {
+      "type": "string"
+    },
+    "allowTcgFallback": {
+      "type": "boolean"
+    },
+    "host": {
+      "type": "object",
+      "required": [
+        "logicalProcessorCount",
+        "totalMemoryMb",
+        "availableMemoryMb",
+        "recommendedMaxMemoryMb",
+        "recommendedMaxCpuCount"
+      ],
+      "properties": {
+        "logicalProcessorCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "totalMemoryMb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "availableMemoryMb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recommendedMaxMemoryMb": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "recommendedMaxCpuCount": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "status",
+          "code",
+          "message",
+          "recovery"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "pass",
+              "warning",
+              "fail"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "recovery": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}

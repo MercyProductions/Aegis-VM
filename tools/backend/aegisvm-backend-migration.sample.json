@@ -1,0 +1,135 @@
+{
+  "schemaVersion": "1.0",
+  "defaultMode": "hybrid",
+  "routes": [
+    {
+      "subsystem": "lifecycle",
+      "primaryProvider": "qemu",
+      "fallbackProvider": "qemu",
+      "stage": "shadow-mode",
+      "fallbackRequired": true,
+      "safetyGates": [
+        "Native lifecycle mirrors state and never owns process kill yet."
+      ]
+    },
+    {
+      "subsystem": "guest-memory",
+      "primaryProvider": "aegis-native-host",
+      "fallbackProvider": "qemu",
+      "stage": "shadow-mode",
+      "fallbackRequired": true,
+      "safetyGates": [
+        "Native memory map can be validated against QEMU launch plan."
+      ]
+    },
+    {
+      "subsystem": "storage",
+      "primaryProvider": "aegis-native-host",
+      "fallbackProvider": "qemu",
+      "stage": "shadow-mode",
+      "fallbackRequired": true,
+      "safetyGates": [
+        "Native storage does not write active VM disks yet."
+      ]
+    },
+    {
+      "subsystem": "networking",
+      "primaryProvider": "aegis-native-host",
+      "fallbackProvider": "qemu",
+      "stage": "contract-only",
+      "fallbackRequired": true,
+      "safetyGates": [
+        "Native networking is policy-only until packet bridge tests pass."
+      ]
+    },
+    {
+      "subsystem": "cpu-virtualization",
+      "primaryProvider": "qemu",
+      "fallbackProvider": "qemu",
+      "stage": "contract-only",
+      "fallbackRequired": true,
+      "safetyGates": [
+        "AegisVMCore CPU execution remains isolated from production launch."
+      ]
+    }
+  ],
+  "replacementOrder": [
+    {
+      "subsystem": "telemetry",
+      "order": 1,
+      "goal": "Build backend-neutral evidence before replacing behavior.",
+      "stage": "hybrid-active"
+    },
+    {
+      "subsystem": "lifecycle",
+      "order": 2,
+      "goal": "Own VM state transitions while QEMU owns execution.",
+      "stage": "shadow-mode"
+    },
+    {
+      "subsystem": "guest-memory",
+      "order": 3,
+      "goal": "Validate native memory maps beside QEMU launch plans.",
+      "stage": "shadow-mode"
+    },
+    {
+      "subsystem": "storage",
+      "order": 4,
+      "goal": "Move disk metadata and snapshot manifests native before native block IO.",
+      "stage": "shadow-mode"
+    }
+  ],
+  "comparisonSuite": {
+    "id": "backend-parity-v1",
+    "testProfiles": [
+      "tiny-linux-serial",
+      "linux-iso-nat",
+      "windows-installer-preview",
+      "snapshot-restore-smoke"
+    ],
+    "metrics": [
+      {
+        "id": "boot-time-delta",
+        "subsystem": "lifecycle",
+        "measurement": "native_or_hybrid_vs_qemu_boot_time_delta",
+        "warningThreshold": 15,
+        "blockerThreshold": 30,
+        "unit": "percent"
+      },
+      {
+        "id": "disk-read-latency",
+        "subsystem": "storage",
+        "measurement": "p95_read_latency_delta",
+        "warningThreshold": 20,
+        "blockerThreshold": 40,
+        "unit": "percent"
+      }
+    ]
+  },
+  "regressionRules": [
+    {
+      "id": "no-fallback-route",
+      "subsystem": "cpu-virtualization",
+      "severity": "blocker",
+      "condition": "Native or hybrid route has no QEMU fallback.",
+      "action": "Block mode promotion."
+    },
+    {
+      "id": "disk-integrity-fail",
+      "subsystem": "storage",
+      "severity": "blocker",
+      "condition": "Disk integrity check fails after native write path.",
+      "action": "Disable native storage route."
+    }
+  ],
+  "fallbackPolicy": {
+    "enabled": true,
+    "fallbackMode": "fallback-recovery",
+    "rollbackTriggers": [
+      "crash loop",
+      "disk integrity warning",
+      "boot regression",
+      "manual user rollback"
+    ]
+  }
+}

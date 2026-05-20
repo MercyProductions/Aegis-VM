@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "aegisvmcore.network.v0",
+  "vmId": "vm-linux-network-lab",
+  "mode": "nat",
+  "nic": {
+    "id": "net0",
+    "model": "virtioNet",
+    "macAddress": "02:AE:12:00:00:01",
+    "mtu": 1500,
+    "queueDepth": 256
+  },
+  "dhcp": {
+    "enabled": true,
+    "serverAddress": "10.42.0.1",
+    "leaseStart": "10.42.0.100",
+    "leaseEnd": "10.42.0.200"
+  },
+  "dns": {
+    "forwardingEnabled": true,
+    "guestResolverAddress": "10.42.0.1",
+    "blockInIsolatedMode": true
+  },
+  "portForwards": [
+    {
+      "id": "ssh-dev",
+      "protocol": "tcp",
+      "hostAddress": "127.0.0.1",
+      "hostPort": 2222,
+      "guestAddress": "10.42.0.100",
+      "guestPort": 22,
+      "enabled": false
+    },
+    {
+      "id": "http-dev",
+      "protocol": "tcp",
+      "hostAddress": "127.0.0.1",
+      "hostPort": 8080,
+      "guestAddress": "10.42.0.100",
+      "guestPort": 80,
+      "enabled": false
+    }
+  ],
+  "trafficLogging": "flowSummary"
+}
+

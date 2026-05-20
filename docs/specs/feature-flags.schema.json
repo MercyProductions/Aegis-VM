@@ -1,0 +1,52 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisvm.local/schemas/feature-flags.schema.json",
+  "title": "AegisVM Feature Flags",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "flags"],
+  "properties": {
+    "schemaVersion": {
+      "type": "string"
+    },
+    "flags": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["key", "description", "defaultEnabled", "stage", "tiers", "safetyRules"],
+        "properties": {
+          "key": {
+            "type": "string",
+            "pattern": "^[a-z0-9][a-z0-9.-]+$"
+          },
+          "description": {
+            "type": "string"
+          },
+          "defaultEnabled": {
+            "type": "boolean"
+          },
+          "stage": {
+            "type": "string",
+            "enum": ["off", "internal", "beta", "public-preview", "stable"]
+          },
+          "scope": {
+            "type": "string",
+            "enum": ["all-users", "license-tier", "release-channel", "machine-id", "user-id"]
+          },
+          "tiers": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["Community", "Pro", "Workstation", "Enterprise", "Internal"]
+            }
+          },
+          "safetyRules": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

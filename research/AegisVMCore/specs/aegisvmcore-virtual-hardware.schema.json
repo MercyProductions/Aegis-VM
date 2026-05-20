@@ -1,0 +1,202 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegisvmcore-virtual-hardware.schema.json",
+  "title": "AegisVMCore Phase 10 Virtual Hardware Plan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "machineModel",
+    "requiredDevices",
+    "serial",
+    "timers",
+    "interruptControllers",
+    "acpi",
+    "pci",
+    "blockDevices",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aegisvmcore.virtualHardware.v0"
+    },
+    "machineModel": {
+      "const": "aegis-minimal-x86_64"
+    },
+    "requiredDevices": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "minItems": 1
+    },
+    "serial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "model",
+        "pioBase",
+        "irq",
+        "capturePanicText"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "model": {
+          "const": "ns16550a"
+        },
+        "pioBase": {
+          "type": "integer",
+          "const": 1016
+        },
+        "irq": {
+          "type": "integer",
+          "const": 4
+        },
+        "capturePanicText": {
+          "type": "boolean"
+        }
+      }
+    },
+    "timers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "model",
+          "status"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "model": {
+            "enum": [
+              "i8254-pit",
+              "local-apic-timer",
+              "hpet-placeholder"
+            ]
+          },
+          "status": {
+            "enum": [
+              "harnessModel",
+              "planned",
+              "researchOnly"
+            ]
+          }
+        }
+      }
+    },
+    "interruptControllers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "model"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "model": {
+            "enum": [
+              "i8259-pic",
+              "local-apic",
+              "io-apic"
+            ]
+          }
+        }
+      }
+    },
+    "acpi": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "tables"
+      ],
+      "properties": {
+        "tables": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "RSDP",
+              "XSDT",
+              "FADT",
+              "MADT",
+              "DSDT",
+              "HPET"
+            ]
+          }
+        }
+      }
+    },
+    "pci": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "configAccess",
+        "functions"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "configAccess": {
+          "enum": [
+            "pio-cf8-cfc",
+            "ecam-later"
+          ]
+        },
+        "functions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "blockDevices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "model",
+          "mode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "model": {
+            "enum": [
+              "read-only-ramdisk",
+              "virtio-blk-pci-research"
+            ]
+          },
+          "mode": {
+            "enum": [
+              "readOnly",
+              "disabled"
+            ]
+          }
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}
+

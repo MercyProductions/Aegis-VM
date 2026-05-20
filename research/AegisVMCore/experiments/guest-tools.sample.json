@@ -1,0 +1,81 @@
+{
+  "schemaVersion": "aegisvmcore.guestTools.v0",
+  "vmId": "vm.linux-lab",
+  "enabled": true,
+  "agent": {
+    "name": "aegis-guest-agent-linux",
+    "version": "0.1.0-research",
+    "supportedGuests": [
+      "tiny-linux",
+      "ubuntu-linux-later"
+    ],
+    "features": [
+      "heartbeat",
+      "guestInfo",
+      "timeSync",
+      "gracefulPower",
+      "clipboardText",
+      "sharedFolders",
+      "guestIpDetection",
+      "osDetection"
+    ]
+  },
+  "channel": {
+    "type": "virtioSerial",
+    "guestDevicePath": "/dev/virtio-ports/com.aegis.vm.guest_tools.0",
+    "hostEndpoint": "runtime/vm.linux-lab/guest-tools/agent.sock",
+    "queueDepth": 128
+  },
+  "heartbeat": {
+    "intervalSeconds": 5,
+    "timeoutSeconds": 20,
+    "missedHeartbeatLimit": 3
+  },
+  "sharedFolders": [
+    {
+      "id": "aegis-share",
+      "enabled": true,
+      "hostPath": "experiments/guest-tools/shared",
+      "guestMountPoint": "/mnt/aegis-share",
+      "permission": "readOnly",
+      "maxTransferBytes": 67108864,
+      "deniedNamePatterns": [
+        "..",
+        ".ssh",
+        "AppData",
+        "Windows",
+        "System32"
+      ]
+    }
+  ],
+  "clipboard": {
+    "mode": "bidirectional",
+    "textOnly": true,
+    "maxPayloadBytes": 65536,
+    "requireUserGesture": true,
+    "redactPayloadsInLogs": true
+  },
+  "timeSync": {
+    "enabled": true,
+    "maxAllowedSkewMs": 2000,
+    "stepOnBoot": true,
+    "slewDuringRuntime": true
+  },
+  "powerCommands": [
+    {
+      "kind": "shutdown",
+      "timeoutSeconds": 30,
+      "requiresAck": true
+    },
+    {
+      "kind": "reboot",
+      "timeoutSeconds": 45,
+      "requiresAck": true
+    }
+  ],
+  "security": {
+    "requiresExplicitPerVmEnablement": true,
+    "defaultSharedFolderPermission": "readOnly",
+    "logPayloadContents": false
+  }
+}

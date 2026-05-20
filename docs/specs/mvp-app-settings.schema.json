@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/mvp-app-settings.schema.json",
+  "title": "AegisVM MVP App Settings",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "firstRunCompleted",
+    "preferredBackend",
+    "qemuSystemPath",
+    "qemuImgPath",
+    "updateChannel",
+    "installMode",
+    "lastKnownDataRoot",
+    "enableDeveloperTelemetry"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 2
+    },
+    "firstRunCompleted": {
+      "type": "boolean"
+    },
+    "preferredBackend": {
+      "type": "string",
+      "enum": ["mock", "qemu"]
+    },
+    "qemuSystemPath": {
+      "type": "string"
+    },
+    "qemuImgPath": {
+      "type": "string"
+    },
+    "updateChannel": {
+      "type": "string",
+      "enum": ["alpha", "beta", "stable"]
+    },
+    "installMode": {
+      "type": "string",
+      "enum": ["installed", "portable", "custom"]
+    },
+    "lastKnownDataRoot": {
+      "type": "string"
+    },
+    "enableDeveloperTelemetry": {
+      "type": "boolean"
+    },
+    "lastBackendCheckUtc": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "lastMigrationUtc": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    },
+    "lastRepairCheckUtc": {
+      "type": ["string", "null"],
+      "format": "date-time"
+    }
+  }
+}

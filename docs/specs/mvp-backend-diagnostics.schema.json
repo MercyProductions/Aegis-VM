@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/mvp-backend-diagnostics.schema.json",
+  "title": "AegisVM MVP Backend Diagnostics Report",
+  "type": "object",
+  "required": [
+    "vmId",
+    "backendId",
+    "observedState",
+    "runtimeDirectory",
+    "lockFilePath",
+    "hasRunningProcess",
+    "hasStaleLock",
+    "bootTimeoutDetected",
+    "timestamp",
+    "items"
+  ],
+  "properties": {
+    "vmId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "backendId": {
+      "type": "string"
+    },
+    "observedState": {
+      "type": "string",
+      "enum": [
+        "stopped",
+        "starting",
+        "running",
+        "paused",
+        "crashed",
+        "stopping"
+      ]
+    },
+    "runtimeDirectory": {
+      "type": "string"
+    },
+    "lockFilePath": {
+      "type": "string"
+    },
+    "processId": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "hasRunningProcess": {
+      "type": "boolean"
+    },
+    "hasStaleLock": {
+      "type": "boolean"
+    },
+    "bootTimeoutDetected": {
+      "type": "boolean"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "severity",
+          "code",
+          "message",
+          "recoveryAction"
+        ],
+        "properties": {
+          "severity": {
+            "type": "string",
+            "enum": [
+              "info",
+              "warning",
+              "error"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "recoveryAction": {
+            "type": "string",
+            "enum": [
+              "none",
+              "validateBackend",
+              "fixConfiguration",
+              "cleanupStaleLock",
+              "forceStop",
+              "restart",
+              "reviewLogs"
+            ]
+          }
+        }
+      }
+    }
+  }
+}

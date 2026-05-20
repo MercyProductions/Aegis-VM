@@ -1,0 +1,198 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisvm.local/schemas/platform-consolidation.schema.json",
+  "title": "AegisVM Platform Consolidation Policy",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "architectureAudit",
+    "threatModel",
+    "driverSafetyChecklist",
+    "isolationModel",
+    "pluginPermissionRules",
+    "backendFallbackPolicy",
+    "configMigrationPolicy",
+    "crashFailureResponsePolicy",
+    "releaseQualityGates",
+    "testingMatrix",
+    "maintenancePlan",
+    "roadmap",
+    "knownRemainingRisks"
+  ],
+  "properties": {
+    "schemaVersion": { "type": "string" },
+    "architectureAudit": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["area", "status", "finding", "requiredAction"],
+        "properties": {
+          "area": { "type": "string" },
+          "status": { "type": "string", "enum": ["pass", "warning", "fail", "blocked"] },
+          "finding": { "type": "string" },
+          "requiredAction": { "type": "string" }
+        }
+      }
+    },
+    "threatModel": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "severity", "boundary", "scenario", "mitigations", "verification"],
+        "properties": {
+          "id": { "type": "string" },
+          "category": { "type": "string" },
+          "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+          "boundary": { "type": "string" },
+          "scenario": { "type": "string" },
+          "mitigations": { "type": "array", "items": { "type": "string" } },
+          "verification": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "driverSafetyChecklist": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "requirement", "evidence", "releaseGate"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "type": "string", "enum": ["pass", "warning", "fail", "blocked"] },
+          "requirement": { "type": "string" },
+          "evidence": { "type": "string" },
+          "releaseGate": { "type": "string" }
+        }
+      }
+    },
+    "isolationModel": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "boundary", "rule", "enforcement", "evidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "boundary": { "type": "string" },
+          "rule": { "type": "string" },
+          "enforcement": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "pluginPermissionRules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["permission", "defaultAllowed", "requiresUserConsent", "requiresSignedPlugin", "scope", "denyWhen"],
+        "properties": {
+          "permission": { "type": "string" },
+          "defaultAllowed": { "type": "boolean" },
+          "requiresUserConsent": { "type": "boolean" },
+          "requiresSignedPlugin": { "type": "boolean" },
+          "scope": { "type": "string" },
+          "denyWhen": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "backendFallbackPolicy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "mode", "requiresQemuFallback", "triggerConditions", "recoveryActions"],
+        "properties": {
+          "id": { "type": "string" },
+          "mode": { "type": "string" },
+          "requiresQemuFallback": { "type": "boolean" },
+          "triggerConditions": { "type": "array", "items": { "type": "string" } },
+          "recoveryActions": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "configMigrationPolicy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "backupBeforeRun", "supportsDryRun", "requiresSchemaVersion", "validationRules"],
+        "properties": {
+          "id": { "type": "string" },
+          "backupBeforeRun": { "type": "boolean" },
+          "supportsDryRun": { "type": "boolean" },
+          "requiresSchemaVersion": { "type": "boolean" },
+          "validationRules": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "crashFailureResponsePolicy": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "failureType", "immediateActions", "evidenceToCapture", "userVisibleOutcome"],
+        "properties": {
+          "id": { "type": "string" },
+          "failureType": { "type": "string" },
+          "immediateActions": { "type": "array", "items": { "type": "string" } },
+          "evidenceToCapture": { "type": "array", "items": { "type": "string" } },
+          "userVisibleOutcome": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "releaseQualityGates": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "status", "gate", "requiredEvidence", "blocksStableRelease"],
+        "properties": {
+          "id": { "type": "string" },
+          "status": { "type": "string", "enum": ["pass", "warning", "fail", "blocked"] },
+          "gate": { "type": "string" },
+          "requiredEvidence": { "type": "array", "items": { "type": "string" } },
+          "blocksStableRelease": { "type": "boolean" }
+        }
+      }
+    },
+    "testingMatrix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "layer", "scenario", "requiredModes", "evidence"],
+        "properties": {
+          "id": { "type": "string" },
+          "layer": { "type": "string" },
+          "scenario": { "type": "string" },
+          "requiredModes": { "type": "array", "items": { "type": "string" } },
+          "evidence": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "maintenancePlan": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "cadence", "owner", "actions"],
+        "properties": {
+          "id": { "type": "string" },
+          "cadence": { "type": "string" },
+          "owner": { "type": "string" },
+          "actions": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "roadmap": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["horizon", "theme", "goals", "exitCriteria"],
+        "properties": {
+          "horizon": { "type": "string" },
+          "theme": { "type": "string" },
+          "goals": { "type": "array", "items": { "type": "string" } },
+          "exitCriteria": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "knownRemainingRisks": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  }
+}

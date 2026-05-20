@@ -1,0 +1,62 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisvm.local/schemas/release-install-layout.schema.json",
+  "title": "AegisVM Release Install Layout",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "productId",
+    "version",
+    "channel",
+    "runtime",
+    "createdUtc",
+    "packageKind",
+    "stagingRoot",
+    "installerTarget",
+    "dataRoot",
+    "portableMarker",
+    "safetyRules"
+  ],
+  "properties": {
+    "productId": {
+      "type": "string",
+      "const": "aegisvm.desktop"
+    },
+    "version": {
+      "type": "string"
+    },
+    "channel": {
+      "type": "string",
+      "enum": ["dev", "alpha", "beta", "stable"]
+    },
+    "runtime": {
+      "type": "string"
+    },
+    "createdUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "packageKind": {
+      "type": "string",
+      "enum": ["installer-staging", "portable-zip"]
+    },
+    "stagingRoot": {
+      "type": "string"
+    },
+    "installerTarget": {
+      "type": "string"
+    },
+    "dataRoot": {
+      "type": "string"
+    },
+    "portableMarker": {
+      "type": "boolean"
+    },
+    "safetyRules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

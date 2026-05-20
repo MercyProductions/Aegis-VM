@@ -1,0 +1,93 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisvm.local/schemas/beta-known-issues.schema.json",
+  "title": "AegisVM Beta Known Issues",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schemaVersion", "release", "generatedUtc", "issues"],
+  "properties": {
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "release": {
+      "type": "string"
+    },
+    "generatedUtc": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "issues": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "title",
+          "severity",
+          "status",
+          "area",
+          "userImpact",
+          "dataLossRisk",
+          "securityRisk",
+          "reproduction",
+          "mitigation",
+          "owner",
+          "targetRelease"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "pattern": "^BETA-[0-9]{4}$"
+          },
+          "title": {
+            "type": "string"
+          },
+          "severity": {
+            "type": "string",
+            "enum": ["blocker", "critical", "high", "medium", "low"]
+          },
+          "status": {
+            "type": "string",
+            "enum": ["open", "mitigated", "fixed", "accepted", "deferred"]
+          },
+          "area": {
+            "type": "string",
+            "enum": ["lifecycle", "storage", "snapshots", "networking", "backend", "installer", "config", "ui", "telemetry", "security", "docs"]
+          },
+          "userImpact": {
+            "type": "string"
+          },
+          "dataLossRisk": {
+            "type": "boolean"
+          },
+          "securityRisk": {
+            "type": "boolean"
+          },
+          "reproduction": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "mitigation": {
+            "type": "string"
+          },
+          "owner": {
+            "type": "string"
+          },
+          "targetRelease": {
+            "type": "string"
+          },
+          "links": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    }
+  }
+}

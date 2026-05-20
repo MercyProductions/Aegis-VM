@@ -1,0 +1,82 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/mvp-qemu-launch-plan.schema.json",
+  "title": "AegisVM MVP QEMU Launch Plan Preview",
+  "type": "object",
+  "required": [
+    "vmId",
+    "backendId",
+    "executablePath",
+    "workingDirectory",
+    "runtimeDirectory",
+    "diskDirectory",
+    "configDirectory",
+    "logPath",
+    "monitorPort",
+    "arguments",
+    "warnings",
+    "validationErrors",
+    "createdAt"
+  ],
+  "properties": {
+    "vmId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "backendId": {
+      "type": "string",
+      "const": "qemu"
+    },
+    "executablePath": {
+      "type": "string"
+    },
+    "workingDirectory": {
+      "type": "string"
+    },
+    "runtimeDirectory": {
+      "type": "string"
+    },
+    "diskDirectory": {
+      "type": "string"
+    },
+    "configDirectory": {
+      "type": "string"
+    },
+    "logPath": {
+      "type": "string"
+    },
+    "firmwarePath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "monitorPort": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 65535
+    },
+    "arguments": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "warnings": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "validationErrors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

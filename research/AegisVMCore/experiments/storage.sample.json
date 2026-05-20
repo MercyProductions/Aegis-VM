@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "aegisvmcore.storage.v0",
+  "vmId": "vm-linux-storage-lab",
+  "controller": {
+    "id": "storage.virtio-blk0",
+    "model": "virtio-blk-research",
+    "queueDepth": 64,
+    "queuePolicy": "ordered-single-queue"
+  },
+  "disks": [
+    {
+      "id": "disk0",
+      "path": "experiments/storage/disk0.raw",
+      "format": "raw",
+      "virtualSizeBytes": 8589934592,
+      "logicalBlockSize": 512,
+      "accessMode": "readWrite",
+      "cachePolicy": "writeThrough",
+      "requiresExclusiveWrite": true
+    }
+  ],
+  "snapshots": {
+    "enabled": true,
+    "mode": "fullCopy",
+    "metadataPath": "experiments/storage/snapshots.json",
+    "offlineRestoreOnly": true
+  }
+}
+

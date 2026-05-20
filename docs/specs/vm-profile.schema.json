@@ -1,0 +1,646 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/vm-profile.schema.json",
+  "title": "Aegis VM Profile",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "guestOs",
+    "osType",
+    "preset",
+    "consoleMode",
+    "hardware",
+    "disks",
+    "networkMode",
+    "state",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "guestOs": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "osType": {
+      "type": "string",
+      "enum": [
+        "windows11",
+        "windows10",
+        "ubuntu",
+        "debian",
+        "fedora",
+        "otherLinux",
+        "other"
+      ]
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "lowResource",
+        "balanced",
+        "performance",
+        "developerMode",
+        "gamingTestMode"
+      ]
+    },
+    "consoleMode": {
+      "type": "string",
+      "enum": [
+        "externalWindow",
+        "externalFullscreen",
+        "headlessLogsOnly"
+      ]
+    },
+    "backend": {
+      "$ref": "#/$defs/backend"
+    },
+    "tuning": {
+      "$ref": "#/$defs/tuning"
+    },
+    "network": {
+      "$ref": "#/$defs/network"
+    },
+    "automation": {
+      "$ref": "#/$defs/automation"
+    },
+    "monitoring": {
+      "$ref": "#/$defs/monitoring"
+    },
+    "templateId": {
+      "type": "string"
+    },
+    "hardware": {
+      "$ref": "#/$defs/hardware"
+    },
+    "disks": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/disk"
+      }
+    },
+    "isoPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "networkMode": {
+      "type": "string",
+      "enum": [
+        "nat",
+        "hostOnly",
+        "internal",
+        "bridged",
+        "disabled"
+      ]
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "stopped",
+        "starting",
+        "running",
+        "paused",
+        "crashed",
+        "stopping"
+      ]
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/snapshot"
+      }
+    },
+    "bootProgress": {
+      "type": "string"
+    },
+    "lastError": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "$defs": {
+    "backend": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "qemu",
+            "whpx",
+            "hyperV",
+            "aegisVMCore"
+          ]
+        },
+        "fallbackPolicy": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "preferAcceleration",
+            "compatibilityFirst"
+          ]
+        },
+        "acceleration": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "whpx",
+            "tcg",
+            "hyperV",
+            "native"
+          ]
+        },
+        "allowTcgFallback": {
+          "type": "boolean"
+        }
+      }
+    },
+    "tuning": {
+      "type": "object",
+      "properties": {
+        "cpuAffinityMask": {
+          "type": "string"
+        },
+        "enableIoThreads": {
+          "type": "boolean"
+        },
+        "enableRamBallooning": {
+          "type": "boolean"
+        },
+        "diskCacheMode": {
+          "type": "string",
+          "enum": [
+            "writeback",
+            "writethrough",
+            "none",
+            "unsafe"
+          ]
+        },
+        "storageController": {
+          "type": "string",
+          "enum": [
+            "nvme",
+            "sata",
+            "virtioScsi",
+            "virtioBlock"
+          ]
+        },
+        "networkAdapter": {
+          "type": "string",
+          "enum": [
+            "e1000",
+            "virtioNet",
+            "rtl8139",
+            "vmXnet3"
+          ]
+        },
+        "gpuMode": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "virtioGpu",
+            "qxl",
+            "ramFb",
+            "passthroughFuture"
+          ]
+        },
+        "bootPriority": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "disk",
+              "cdRom",
+              "network"
+            ]
+          }
+        },
+        "enableHyperVEnlightenments": {
+          "type": "boolean"
+        }
+      }
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "networkProfileId": {
+          "type": "string"
+        },
+        "adapterModel": {
+          "type": "string",
+          "enum": [
+            "e1000",
+            "virtioNet",
+            "rtl8139",
+            "vmXnet3"
+          ]
+        },
+        "dhcpEnabled": {
+          "type": "boolean"
+        },
+        "dnsEnabled": {
+          "type": "boolean"
+        },
+        "guestIpHint": {
+          "type": "string"
+        },
+        "hostBindAddress": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "hostOnlyAdapterName": {
+          "type": "string"
+        },
+        "bridgeAdapterName": {
+          "type": "string"
+        },
+        "portForwards": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/portForward"
+          }
+        }
+      }
+    },
+    "portForward": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "protocol",
+        "hostAddress",
+        "hostPort",
+        "guestAddress",
+        "guestPort",
+        "enabled"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "protocol": {
+          "type": "string",
+          "enum": [
+            "tcp",
+            "udp"
+          ]
+        },
+        "hostAddress": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "hostPort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "guestAddress": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "guestPort": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 65535
+        },
+        "enabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "automation": {
+      "type": "object",
+      "properties": {
+        "autoStart": {
+          "type": "boolean"
+        },
+        "preStartCommand": {
+          "type": "string"
+        },
+        "postStopCommand": {
+          "type": "string"
+        },
+        "scheduledSnapshotCadence": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "hourly",
+            "daily",
+            "weekly"
+          ]
+        },
+        "snapshotRetentionCount": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "autoCleanOldSnapshots": {
+          "type": "boolean"
+        },
+        "startupDelaySeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "shutdownTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 300
+        },
+        "commandTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 300
+        },
+        "lastMaintenanceRunAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "monitoring": {
+      "type": "object",
+      "properties": {
+        "lastStartedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lastStoppedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "currentSessionStartedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lastStateChangeAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "totalUptime": {
+          "type": "string"
+        },
+        "lastBootDuration": {
+          "type": "string"
+        },
+        "crashCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastCrashAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "recentSamples": {
+          "type": "array"
+        }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "required": [
+        "cpuCount",
+        "memoryMb",
+        "firmwareMode",
+        "enableUefi",
+        "enableSecureBoot"
+      ],
+      "properties": {
+        "cpuCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "memoryMb": {
+          "type": "integer",
+          "minimum": 512
+        },
+        "firmwareMode": {
+          "type": "string",
+          "enum": [
+            "uefi",
+            "bios"
+          ]
+        },
+        "enableUefi": {
+          "type": "boolean"
+        },
+        "enableSecureBoot": {
+          "type": "boolean"
+        }
+      }
+    },
+    "disk": {
+      "type": "object",
+      "required": [
+        "id",
+        "displayName",
+        "path",
+        "capacityGb",
+        "format",
+        "bus",
+        "isSparse",
+        "isAttached",
+        "sizeOnDiskBytes",
+        "createdAt"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1
+        },
+        "path": {
+          "type": "string"
+        },
+        "capacityGb": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "qcow2",
+            "raw",
+            "vhdx"
+          ]
+        },
+        "bus": {
+          "type": "string",
+          "enum": [
+            "nvme",
+            "sata",
+            "virtioBlock"
+          ]
+        },
+        "isSparse": {
+          "type": "boolean"
+        },
+        "isAttached": {
+          "type": "boolean"
+        },
+        "sizeOnDiskBytes": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "notes": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "snapshot": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "createdAt",
+        "state",
+        "sourceState",
+        "kind",
+        "notes",
+        "directory",
+        "disks"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "name": {
+          "type": "string"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "state": {
+          "type": "string",
+          "enum": [
+            "ready",
+            "restoring",
+            "broken",
+            "deleted"
+          ]
+        },
+        "sourceState": {
+          "type": "string",
+          "enum": [
+            "stopped",
+            "starting",
+            "running",
+            "paused",
+            "crashed",
+            "stopping"
+          ]
+        },
+        "kind": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "directory": {
+          "type": "string"
+        },
+        "disks": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/snapshotDisk"
+          }
+        }
+      }
+    },
+    "snapshotDisk": {
+      "type": "object",
+      "required": [
+        "diskId",
+        "originalPath",
+        "snapshotPath",
+        "capacityGb",
+        "format",
+        "sizeOnDiskBytes"
+      ],
+      "properties": {
+        "diskId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "originalPath": {
+          "type": "string"
+        },
+        "snapshotPath": {
+          "type": "string"
+        },
+        "capacityGb": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "qcow2",
+            "raw",
+            "vhdx"
+          ]
+        },
+        "sizeOnDiskBytes": {
+          "type": "integer",
+          "minimum": 0
+        }
+      }
+    }
+  }
+}

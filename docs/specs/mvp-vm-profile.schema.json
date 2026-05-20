@@ -1,0 +1,664 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/mvp-vm-profile.schema.json",
+  "title": "AegisVM MVP VM Profile",
+  "type": "object",
+  "required": [
+    "id",
+    "name",
+    "guestOs",
+    "osType",
+    "hardware",
+    "disks",
+    "networkMode",
+    "state",
+    "createdAt",
+    "updatedAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "guestOs": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "osType": {
+      "type": "string",
+      "enum": [
+        "windows11",
+        "windows10",
+        "ubuntu",
+        "debian",
+        "fedora",
+        "otherLinux",
+        "other"
+      ]
+    },
+    "isoPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "backend": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "qemu",
+            "whpx",
+            "hyperV",
+            "aegisVMCore"
+          ]
+        },
+        "fallbackPolicy": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "preferAcceleration",
+            "compatibilityFirst"
+          ]
+        },
+        "acceleration": {
+          "type": "string",
+          "enum": [
+            "auto",
+            "whpx",
+            "tcg",
+            "hyperV",
+            "native"
+          ]
+        },
+        "allowTcgFallback": {
+          "type": "boolean"
+        }
+      }
+    },
+    "tuning": {
+      "type": "object",
+      "properties": {
+        "cpuAffinityMask": {
+          "type": "string"
+        },
+        "enableIoThreads": {
+          "type": "boolean"
+        },
+        "enableRamBallooning": {
+          "type": "boolean"
+        },
+        "diskCacheMode": {
+          "type": "string",
+          "enum": [
+            "writeback",
+            "writethrough",
+            "none",
+            "unsafe"
+          ]
+        },
+        "storageController": {
+          "type": "string",
+          "enum": [
+            "nvme",
+            "sata",
+            "virtioScsi",
+            "virtioBlock"
+          ]
+        },
+        "networkAdapter": {
+          "type": "string",
+          "enum": [
+            "e1000",
+            "virtioNet",
+            "rtl8139",
+            "vmXnet3"
+          ]
+        },
+        "gpuMode": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "virtioGpu",
+            "qxl",
+            "ramFb",
+            "passthroughFuture"
+          ]
+        },
+        "bootPriority": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "disk",
+              "cdRom",
+              "network"
+            ]
+          }
+        },
+        "enableHyperVEnlightenments": {
+          "type": "boolean"
+        }
+      }
+    },
+    "consoleMode": {
+      "type": "string",
+      "enum": [
+        "externalWindow",
+        "externalFullscreen",
+        "headlessLogsOnly"
+      ]
+    },
+    "templateId": {
+      "type": "string"
+    },
+    "preset": {
+      "type": "string",
+      "enum": [
+        "lowResource",
+        "balanced",
+        "performance",
+        "developerMode",
+        "gamingTestMode"
+      ]
+    },
+    "hardware": {
+      "type": "object",
+      "required": [
+        "cpuCount",
+        "memoryMb",
+        "firmwareMode",
+        "enableUefi",
+        "enableSecureBoot"
+      ],
+      "properties": {
+        "cpuCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 64
+        },
+        "memoryMb": {
+          "type": "integer",
+          "minimum": 512
+        },
+        "firmwareMode": {
+          "type": "string",
+          "enum": [
+            "uefi",
+            "bios"
+          ]
+        },
+        "enableUefi": {
+          "type": "boolean"
+        },
+        "enableSecureBoot": {
+          "type": "boolean"
+        }
+      }
+    },
+    "disks": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "displayName",
+          "path",
+          "capacityGb",
+          "format",
+          "bus",
+          "isAttached"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "displayName": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "path": {
+            "type": "string",
+            "minLength": 1
+          },
+          "capacityGb": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "format": {
+            "type": "string",
+            "enum": [
+              "qcow2",
+              "raw",
+              "vhdx"
+            ]
+          },
+          "bus": {
+            "type": "string",
+            "enum": [
+              "nvme",
+              "sata",
+              "virtioBlock"
+            ]
+          },
+          "isSparse": {
+            "type": "boolean"
+          },
+          "isAttached": {
+            "type": "boolean"
+          },
+          "sizeOnDiskBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "notes": {
+            "type": "string"
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      }
+    },
+    "snapshots": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "name",
+          "createdAt",
+          "kind",
+          "state",
+          "sourceState",
+          "notes",
+          "directory",
+          "disks"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 120
+          },
+          "createdAt": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "kind": {
+            "type": "string",
+              "enum": [
+                "MetadataOnly",
+                "metadataOnly",
+                "DiskCopy",
+                "diskCopy",
+                "Qcow2Internal",
+                "qcow2Internal"
+              ]
+          },
+          "state": {
+            "type": "string",
+            "enum": [
+              "ready",
+              "restoring",
+              "broken",
+              "deleted"
+            ]
+          },
+          "sourceState": {
+            "type": "string",
+            "enum": [
+              "stopped",
+              "starting",
+              "running",
+              "paused",
+              "crashed",
+              "stopping"
+            ]
+          },
+          "notes": {
+            "type": "string"
+          },
+          "tags": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 32
+            }
+          },
+          "directory": {
+            "type": "string"
+          },
+          "backendSnapshotId": {
+            "type": "string"
+          },
+          "storageBytes": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "lastVerifiedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          },
+          "lastIntegrityStatus": {
+            "type": "string"
+          },
+          "restoreFailureRecoveryPath": {
+            "type": "string"
+          },
+          "disks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "required": [
+                "diskId",
+                "originalPath",
+                "snapshotPath",
+                "snapshotMode",
+                "capacityGb",
+                "format"
+              ],
+              "properties": {
+                "diskId": {
+                  "type": "string",
+                  "format": "uuid"
+                },
+                "originalPath": {
+                  "type": "string"
+                },
+                "snapshotPath": {
+                  "type": "string"
+                },
+                "snapshotMode": {
+                  "type": "string",
+                  "enum": [
+                    "DiskCopy",
+                    "Qcow2Internal",
+                    "Qcow2InternalSafety"
+                  ]
+                },
+                "backendSnapshotId": {
+                  "type": "string"
+                },
+                "capacityGb": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "format": {
+                  "type": "string",
+                  "enum": [
+                    "qcow2",
+                    "raw",
+                    "vhdx"
+                  ]
+                },
+                "sizeOnDiskBytes": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "integrityStatus": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "networkMode": {
+      "type": "string",
+      "enum": [
+        "nat",
+        "hostOnly",
+        "internal",
+        "bridged",
+        "disabled"
+      ]
+    },
+    "network": {
+      "type": "object",
+      "properties": {
+        "networkProfileId": {
+          "type": "string"
+        },
+        "adapterModel": {
+          "type": "string",
+          "enum": [
+            "e1000",
+            "virtioNet",
+            "rtl8139",
+            "vmXnet3"
+          ]
+        },
+        "dhcpEnabled": {
+          "type": "boolean"
+        },
+        "dnsEnabled": {
+          "type": "boolean"
+        },
+        "guestIpHint": {
+          "type": "string"
+        },
+        "hostBindAddress": {
+          "type": "string",
+          "format": "ipv4"
+        },
+        "hostOnlyAdapterName": {
+          "type": "string"
+        },
+        "bridgeAdapterName": {
+          "type": "string"
+        },
+        "portForwards": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "name",
+              "protocol",
+              "hostAddress",
+              "hostPort",
+              "guestAddress",
+              "guestPort",
+              "enabled"
+            ],
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid"
+              },
+              "name": {
+                "type": "string"
+              },
+              "protocol": {
+                "type": "string",
+                "enum": [
+                  "tcp",
+                  "udp"
+                ]
+              },
+              "hostAddress": {
+                "type": "string",
+                "format": "ipv4"
+              },
+              "hostPort": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "guestAddress": {
+                "type": "string",
+                "format": "ipv4"
+              },
+              "guestPort": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 65535
+              },
+              "enabled": {
+                "type": "boolean"
+              }
+            }
+          }
+        }
+      }
+    },
+    "automation": {
+      "type": "object",
+      "properties": {
+        "autoStart": {
+          "type": "boolean"
+        },
+        "preStartCommand": {
+          "type": "string"
+        },
+        "postStopCommand": {
+          "type": "string"
+        },
+        "scheduledSnapshotCadence": {
+          "type": "string",
+          "enum": [
+            "disabled",
+            "hourly",
+            "daily",
+            "weekly"
+          ]
+        },
+        "snapshotRetentionCount": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 50
+        },
+        "autoCleanOldSnapshots": {
+          "type": "boolean"
+        },
+        "startupDelaySeconds": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 600
+        },
+        "shutdownTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 300
+        },
+        "commandTimeoutSeconds": {
+          "type": "integer",
+          "minimum": 5,
+          "maximum": 300
+        },
+        "lastMaintenanceRunAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "monitoring": {
+      "type": "object",
+      "properties": {
+        "lastStartedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lastStoppedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "currentSessionStartedAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "lastStateChangeAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "totalUptime": {
+          "type": "string"
+        },
+        "lastBootDuration": {
+          "type": "string"
+        },
+        "crashCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastCrashAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "recentSamples": {
+          "type": "array"
+        }
+      }
+    },
+    "state": {
+      "type": "string",
+      "enum": [
+        "stopped",
+        "starting",
+        "running",
+        "paused",
+        "crashed",
+        "stopping"
+      ]
+    },
+    "bootProgress": {
+      "type": "string"
+    },
+    "lastError": {
+      "type": "string"
+    },
+    "metadata": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "string"
+      }
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "updatedAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

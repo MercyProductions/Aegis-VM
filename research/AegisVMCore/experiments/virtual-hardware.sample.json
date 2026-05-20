@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "aegisvmcore.virtualHardware.v0",
+  "machineModel": "aegis-minimal-x86_64",
+  "requiredDevices": [
+    "serial.com1",
+    "timer.pit",
+    "interrupt.pic",
+    "interrupt.local-apic",
+    "interrupt.io-apic",
+    "acpi.minimal",
+    "pci.root"
+  ],
+  "serial": {
+    "enabled": true,
+    "model": "ns16550a",
+    "pioBase": 1016,
+    "irq": 4,
+    "capturePanicText": true
+  },
+  "timers": [
+    {
+      "id": "timer.pit",
+      "model": "i8254-pit",
+      "status": "planned"
+    },
+    {
+      "id": "timer.local-apic",
+      "model": "local-apic-timer",
+      "status": "researchOnly"
+    }
+  ],
+  "interruptControllers": [
+    {
+      "id": "interrupt.pic",
+      "model": "i8259-pic"
+    },
+    {
+      "id": "interrupt.local-apic",
+      "model": "local-apic"
+    },
+    {
+      "id": "interrupt.io-apic",
+      "model": "io-apic"
+    }
+  ],
+  "acpi": {
+    "tables": [
+      "RSDP",
+      "XSDT",
+      "FADT",
+      "MADT",
+      "DSDT",
+      "HPET"
+    ]
+  },
+  "pci": {
+    "enabled": true,
+    "configAccess": "pio-cf8-cfc",
+    "functions": [
+      "00:00.0",
+      "00:04.0"
+    ]
+  },
+  "blockDevices": [
+    {
+      "id": "block.ramdisk0",
+      "model": "read-only-ramdisk",
+      "mode": "readOnly"
+    },
+    {
+      "id": "virtio.blk0",
+      "model": "virtio-blk-pci-research",
+      "mode": "disabled"
+    }
+  ],
+  "diagnostics": [
+    "device.registry.overlap",
+    "device.pio.unhandled",
+    "device.mmio.unhandled",
+    "device.serial.kernel_panic",
+    "device.timer.calibration_timeout",
+    "device.interrupt.lost_irq",
+    "device.acpi.bad_checksum",
+    "device.pci.config_fault",
+    "device.block.bounds_violation",
+    "device.virtio.feature_rejected"
+  ]
+}
+

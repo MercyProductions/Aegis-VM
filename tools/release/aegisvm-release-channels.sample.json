@@ -1,0 +1,33 @@
+{
+  "productId": "aegisvm.desktop",
+  "schemaVersion": 1,
+  "channels": [
+    {
+      "id": "alpha",
+      "policy": "notify-only",
+      "manifestUri": "https://updates.example.invalid/aegisvm/alpha/appinstaller",
+      "allowsRollback": true,
+      "minimumSettingsSchema": 2
+    },
+    {
+      "id": "beta",
+      "policy": "appinstaller-on-launch",
+      "manifestUri": "https://updates.example.invalid/aegisvm/beta/appinstaller",
+      "allowsRollback": true,
+      "minimumSettingsSchema": 2
+    },
+    {
+      "id": "stable",
+      "policy": "appinstaller-on-launch",
+      "manifestUri": "https://updates.example.invalid/aegisvm/stable/appinstaller",
+      "allowsRollback": true,
+      "minimumSettingsSchema": 2
+    }
+  ],
+  "safetyRules": [
+    "Do not update while managed VMs are running.",
+    "Create a config backup before applying a migration.",
+    "Never roll back VM disk writes automatically.",
+    "Stable updates require signed artifacts and checksum validation."
+  ]
+}

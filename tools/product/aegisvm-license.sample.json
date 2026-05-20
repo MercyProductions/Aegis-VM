@@ -1,0 +1,26 @@
+{
+  "licenseId": "lic_sample_00000001",
+  "subject": {
+    "displayName": "AegisVM Evaluation User",
+    "emailHash": "sha256-placeholder",
+    "organization": "AegisVM Lab",
+    "machineBinding": "unbound"
+  },
+  "tier": "Workstation",
+  "issuedUtc": "2026-05-19T00:00:00Z",
+  "expiresUtc": "2026-08-17T00:00:00Z",
+  "features": [
+    "vm.create",
+    "backend.qemu",
+    "snapshots.timeline",
+    "templates.custom",
+    "diagnostics.deep",
+    "support.bundle"
+  ],
+  "offlineValidation": {
+    "keyId": "aegisvm-dev-key",
+    "algorithm": "future",
+    "graceDays": 14
+  },
+  "signature": "placeholder-signature-for-schema-only"
+}

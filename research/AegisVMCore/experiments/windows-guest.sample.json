@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "aegisvmcore.windowsGuest.v0",
+  "vmId": "vm.windows-lab",
+  "targetGuest": "windowsPe",
+  "uefi": {
+    "firmwareMode": "uefiOnly",
+    "firmwareCodePath": "firmware/ovmf/OVMF_CODE.fd",
+    "firmwareVarsPath": "runtime/vm.windows-lab/firmware/OVMF_VARS.fd",
+    "secureBootMode": "disabledForEarlyResearch",
+    "bootManagerPath": "\\EFI\\Microsoft\\Boot\\bootmgfw.efi",
+    "requiresTpmForWindows11Research": true
+  },
+  "acpi": {
+    "requiredTables": [
+      "RSDP",
+      "XSDT",
+      "FADT",
+      "DSDT",
+      "MADT",
+      "HPET",
+      "MCFG",
+      "SSDT",
+      "SMBIOS"
+    ],
+    "validateChecksums": true,
+    "validateMadtTopology": true,
+    "validatePciOsc": true
+  },
+  "interruptsAndTimers": {
+    "initialInterruptMode": "xApicFirst",
+    "x2ApicEnabled": false,
+    "timerSources": [
+      "acpiPmTimer",
+      "hpet",
+      "localApicTimer"
+    ]
+  },
+  "storage": {
+    "initialController": "ahciSataFallback",
+    "bootableWithoutExtraDriver": true,
+    "virtioDriverIsoPath": null
+  },
+  "network": {
+    "initialAdapter": "none",
+    "networkOptionalForFirstBoot": true,
+    "virtioDriverIsoPath": null
+  },
+  "display": {
+    "initialAdapter": "uefiGopFramebuffer",
+    "width": 1024,
+    "height": 768,
+    "captureBlankScreen": true
+  },
+  "bootDiagnostics": {
+    "firmwareLogging": true,
+    "bootStageLogging": true,
+    "kernelDebugResearch": true,
+    "bootlogResearch": true
+  },
+  "failureCapture": {
+    "captureBugcheckCode": true,
+    "captureBugcheckParameters": true,
+    "captureRecentDeviceEvents": true,
+    "maxBootFailuresBeforeStop": 3
+  }
+}

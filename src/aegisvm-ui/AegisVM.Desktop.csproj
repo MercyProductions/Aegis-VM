@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <ItemGroup>
+    <ProjectReference Include="..\aegisvm-core\AegisVM.Core.csproj" />
+    <ProjectReference Include="..\aegisvm-hv\AegisVM.Backends.csproj" />
+    <ProjectReference Include="..\aegisvm-host\AegisVM.Host.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <UseWPF>true</UseWPF>
+    <RuntimeIdentifiers>win-x64</RuntimeIdentifiers>
+    <NuGetAudit>false</NuGetAudit>
+    <Version>0.17.0</Version>
+    <AssemblyVersion>0.17.0.0</AssemblyVersion>
+    <FileVersion>0.17.0.0</FileVersion>
+    <Product>AegisVM</Product>
+    <Company>Aegis</Company>
+  </PropertyGroup>
+
+</Project>

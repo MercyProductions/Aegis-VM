@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/mvp-disk-metadata.schema.json",
+  "title": "AegisVM MVP Disk Metadata",
+  "type": "object",
+  "required": [
+    "id",
+    "displayName",
+    "path",
+    "capacityGb",
+    "format",
+    "bus",
+    "isSparse",
+    "isAttached",
+    "sizeOnDiskBytes",
+    "createdAt"
+  ],
+  "properties": {
+    "id": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "displayName": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 120
+    },
+    "path": {
+      "type": "string",
+      "minLength": 1
+    },
+    "capacityGb": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 4096
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "qcow2",
+        "raw"
+      ]
+    },
+    "bus": {
+      "type": "string",
+      "enum": [
+        "nvme",
+        "sata",
+        "virtioBlock"
+      ]
+    },
+    "isSparse": {
+      "type": "boolean"
+    },
+    "isAttached": {
+      "type": "boolean"
+    },
+    "sizeOnDiskBytes": {
+      "type": "integer",
+      "minimum": 0
+    },
+    "notes": {
+      "type": "string"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    }
+  }
+}

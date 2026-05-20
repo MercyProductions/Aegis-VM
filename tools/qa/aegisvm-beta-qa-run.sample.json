@@ -1,0 +1,233 @@
+{
+  "schemaVersion": 1,
+  "release": "0.17.0-beta.9",
+  "runId": "beta9-template",
+  "startedUtc": "2026-05-20T00:00:00Z",
+  "completedUtc": null,
+  "environment": {
+    "hostOs": "Windows 11 23H2 or newer",
+    "cpu": "Intel VT-x or AMD-V host",
+    "ramGb": 16,
+    "qemuVersion": "Record exact qemu-system-x86_64 --version output",
+    "acceleration": "WHPX when available; TCG fallback for negative tests"
+  },
+  "suites": [
+    {
+      "id": "regression",
+      "name": "Full regression smoke",
+      "status": "not-run",
+      "requiredForBeta": true,
+      "cases": [
+        {
+          "id": "REG-001",
+          "scenario": "Build solution and parse every schema/sample JSON file.",
+          "status": "not-run",
+          "evidence": "Attach build log and schema validation output.",
+          "notes": "Must pass before any manual VM test starts."
+        },
+        {
+          "id": "REG-002",
+          "scenario": "Create, edit, delete, import, and export mock VM profile.",
+          "status": "not-run",
+          "evidence": "Attach exported profile and UI event log."
+        }
+      ]
+    },
+    {
+      "id": "vm-boot",
+      "name": "VM boot matrix",
+      "status": "not-run",
+      "requiredForBeta": true,
+      "cases": [
+        {
+          "id": "BOOT-001",
+          "scenario": "Ubuntu installer ISO boots to graphical or text installer with NAT networking.",
+          "status": "not-run",
+          "evidence": "Attach launch plan, QEMU logs, and screenshot or console note."
+        },
+        {
+          "id": "BOOT-002",
+          "scenario": "Windows installer ISO reaches first installer screen or a documented QEMU/firmware error.",
+          "status": "not-run",
+          "evidence": "Attach launch plan, QEMU logs, and state timeline."
+        },
+        {
+          "id": "BOOT-003",
+          "scenario": "Missing ISO fails before launch with a clear error and no stale lockfile.",
+          "status": "not-run",
+          "evidence": "Attach event log and runtime folder listing."
+        }
+      ]
+    },
+    {
+      "id": "snapshot-restore",
+      "name": "Snapshot restore matrix",
+      "status": "not-run",
+      "requiredForBeta": true,
+      "cases": [
+        {
+          "id": "SNAP-001",
+          "scenario": "Create, list, note, delete, and restore supported qcow2 snapshot while VM is stopped.",
+          "status": "not-run",
+          "evidence": "Attach snapshot metadata and qemu-img output."
+        },
+        {
+          "id": "SNAP-002",
+          "scenario": "Attempt restore while VM is running and confirm restore is blocked.",
+          "status": "not-run",
+          "evidence": "Attach warning text and unchanged disk metadata."
+        },
+        {
+          "id": "SNAP-003",
+          "scenario": "Corrupt or missing snapshot metadata is reported without crashing the app.",
+          "status": "not-run",
+          "evidence": "Attach diagnostics entry."
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "name": "Networking matrix",
+      "status": "not-run",
+      "requiredForBeta": true,
+      "cases": [
+        {
+          "id": "NET-001",
+          "scenario": "NAT mode generates valid QEMU user networking arguments.",
+          "status": "not-run",
+          "evidence": "Attach launch preview."
+        },
+        {
+          "id": "NET-002",
+          "scenario": "Port forwarding conflict is detected before start.",
+          "status": "not-run",
+          "evidence": "Attach diagnostics output."
+        },
+        {
+          "id": "NET-003",
+          "scenario": "Host-only/bridged unsupported or unavailable state is explained without unsafe fallback.",
+          "status": "not-run",
+          "evidence": "Attach network diagnostics."
+        }
+      ]
+    },
+    {
+      "id": "installer",
+      "name": "Installer and portable flow",
+      "status": "not-run",
+      "requiredForBeta": true,
+      "cases": [
+        {
+          "id": "INST-001",
+          "scenario": "Build portable zip and confirm portable marker enables local AegisVMData.",
+          "status": "not-run",
+          "evidence": "Attach archive path and first-run data root."
+        },
+        {
+          "id": "INST-002",
+          "scenario": "Build installer staging and confirm install-layout.json safety rules.",
+          "status": "not-run",
+          "evidence": "Attach install-layout.json."
+        },
+        {
+          "id": "INST-003",
+          "scenario": "Run repair and uninstall scripts in preview mode and confirm no user data deletion.",
+          "status": "not-run",
+          "evidence": "Attach preview JSON output."
+        }
+      ]
+    },
+    {
+      "id": "config-corruption",
+      "name": "Config corruption and migration",
+      "status": "not-run",
+      "requiredForBeta": true,
+      "cases": [
+        {
+          "id": "CFG-001",
+          "scenario": "Invalid settings.json is preserved and safe defaults load.",
+          "status": "not-run",
+          "evidence": "Attach backup path and app log."
+        },
+        {
+          "id": "CFG-002",
+          "scenario": "Schema 1 settings migrate to schema 2 with backup and migration report.",
+          "status": "not-run",
+          "evidence": "Attach settings backup and migration report."
+        },
+        {
+          "id": "CFG-003",
+          "scenario": "Corrupt VM profile is quarantined without blocking other profiles.",
+          "status": "not-run",
+          "evidence": "Attach corrupt profile path and dashboard result."
+        }
+      ]
+    },
+    {
+      "id": "crash-recovery",
+      "name": "Crash recovery",
+      "status": "not-run",
+      "requiredForBeta": true,
+      "cases": [
+        {
+          "id": "CRASH-001",
+          "scenario": "Kill QEMU process and confirm VM enters crashed state with logs.",
+          "status": "not-run",
+          "evidence": "Attach event timeline and backend logs."
+        },
+        {
+          "id": "CRASH-002",
+          "scenario": "Stale lockfile is cleaned safely before restart.",
+          "status": "not-run",
+          "evidence": "Attach recovery log."
+        },
+        {
+          "id": "CRASH-003",
+          "scenario": "Duplicate launch is prevented for active VM.",
+          "status": "not-run",
+          "evidence": "Attach UI warning and process list."
+        }
+      ]
+    },
+    {
+      "id": "long-session",
+      "name": "Long-session stability",
+      "status": "not-run",
+      "requiredForBeta": true,
+      "cases": [
+        {
+          "id": "LONG-001",
+          "scenario": "Run one VM for 4 hours with logs, metrics, and UI open.",
+          "status": "not-run",
+          "evidence": "Attach metrics report and support bundle manifest."
+        },
+        {
+          "id": "LONG-002",
+          "scenario": "Run 20 start/stop cycles on one VM without stale runtime state.",
+          "status": "not-run",
+          "evidence": "Attach lifecycle event export."
+        }
+      ]
+    },
+    {
+      "id": "performance-baseline",
+      "name": "Performance baseline",
+      "status": "not-run",
+      "requiredForBeta": true,
+      "cases": [
+        {
+          "id": "PERF-001",
+          "scenario": "Record app cold start time, backend health check time, and launch plan generation time.",
+          "status": "not-run",
+          "evidence": "Attach measurements."
+        },
+        {
+          "id": "PERF-002",
+          "scenario": "Record QEMU process CPU/RAM metrics during idle Linux installer screen.",
+          "status": "not-run",
+          "evidence": "Attach metrics report."
+        }
+      ]
+    }
+  ]
+}

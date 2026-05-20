@@ -1,0 +1,53 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisvm.local/schemas/release-channels.schema.json",
+  "title": "AegisVM Release Channels",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["productId", "schemaVersion", "channels", "safetyRules"],
+  "properties": {
+    "productId": {
+      "type": "string",
+      "const": "aegisvm.desktop"
+    },
+    "schemaVersion": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "channels": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["id", "policy", "manifestUri", "allowsRollback", "minimumSettingsSchema"],
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": ["dev", "alpha", "beta", "stable"]
+          },
+          "policy": {
+            "type": "string",
+            "enum": ["manual", "notify-only", "appinstaller-on-launch", "in-app-prompt-future"]
+          },
+          "manifestUri": {
+            "type": "string"
+          },
+          "allowsRollback": {
+            "type": "boolean"
+          },
+          "minimumSettingsSchema": {
+            "type": "integer",
+            "minimum": 1
+          }
+        }
+      }
+    },
+    "safetyRules": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    }
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegisvmcore-linux-boot.schema.json",
+  "title": "AegisVMCore Phase 9 Linux Boot Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "bootProtocol",
+    "kernelPath",
+    "kernelCommandLine",
+    "guestMemoryMb",
+    "bootParamsAddress",
+    "realModeSetupAddress",
+    "kernelLoadAddress",
+    "commandLineAddress",
+    "serial",
+    "timer",
+    "enablePanicCapture",
+    "stopOnTripleFault"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aegisvmcore.linuxBoot.v0"
+    },
+    "bootProtocol": {
+      "const": "x86-bzimage-direct"
+    },
+    "kernelPath": {
+      "type": "string"
+    },
+    "initramfsPath": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "kernelCommandLine": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2048
+    },
+    "guestMemoryMb": {
+      "type": "integer",
+      "minimum": 128,
+      "maximum": 4096
+    },
+    "bootParamsAddress": {
+      "type": "integer",
+      "minimum": 4096
+    },
+    "realModeSetupAddress": {
+      "type": "integer",
+      "minimum": 65536
+    },
+    "kernelLoadAddress": {
+      "type": "integer",
+      "minimum": 1048576
+    },
+    "commandLineAddress": {
+      "type": "integer",
+      "minimum": 65536,
+      "maximum": 655359
+    },
+    "initramfsLoadAddress": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "serial": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "enabled",
+        "ioBase",
+        "irq",
+        "baud"
+      ],
+      "properties": {
+        "enabled": {
+          "type": "boolean"
+        },
+        "ioBase": {
+          "type": "integer"
+        },
+        "irq": {
+          "type": "integer"
+        },
+        "baud": {
+          "type": "integer"
+        }
+      }
+    },
+    "timer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "mode",
+        "pitEnabled",
+        "localApicTimerEnabled"
+      ],
+      "properties": {
+        "mode": {
+          "enum": [
+            "pit-minimal",
+            "lapic-minimal"
+          ]
+        },
+        "pitEnabled": {
+          "type": "boolean"
+        },
+        "localApicTimerEnabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "enablePanicCapture": {
+      "type": "boolean"
+    },
+    "stopOnTripleFault": {
+      "type": "boolean"
+    }
+  }
+}
+

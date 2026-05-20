@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "release": "0.17.0-beta.9",
+  "generatedUtc": "2026-05-20T00:00:00Z",
+  "issues": [
+    {
+      "id": "BETA-0001",
+      "title": "Production MSIX signing is not configured yet",
+      "severity": "medium",
+      "status": "accepted",
+      "area": "installer",
+      "userImpact": "Beta testers should use the portable zip or installer staging output rather than treating the package as a signed production installer.",
+      "dataLossRisk": false,
+      "securityRisk": false,
+      "reproduction": [
+        "Build installer staging.",
+        "Inspect AppxManifest.xml and release artifacts.",
+        "Confirm no production signing certificate is applied."
+      ],
+      "mitigation": "Keep beta distribution explicit and unsigned; require signing before stable release.",
+      "owner": "release",
+      "targetRelease": "stable",
+      "links": [
+        "docs/46-beta-task-8-release-packaging-installer-readiness.md"
+      ]
+    },
+    {
+      "id": "BETA-0002",
+      "title": "QEMU dependency acquisition is manual",
+      "severity": "low",
+      "status": "accepted",
+      "area": "backend",
+      "userImpact": "Users must install or locate QEMU themselves before real VM boot is available.",
+      "dataLossRisk": false,
+      "securityRisk": false,
+      "reproduction": [
+        "Open first-run setup on a host without QEMU.",
+        "Run backend check.",
+        "Observe missing dependency guidance."
+      ],
+      "mitigation": "Keep dependency setup explicit; provide setup instructions and backend locator repair.",
+      "owner": "backend",
+      "targetRelease": "beta",
+      "links": [
+        "tools/release/README.md"
+      ]
+    }
+  ]
+}

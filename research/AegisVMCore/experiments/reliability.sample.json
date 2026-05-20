@@ -1,0 +1,101 @@
+{
+  "schemaVersion": "aegisvmcore.reliability.v0",
+  "vmId": "vm.reliability-lab",
+  "profiler": {
+    "enabled": true,
+    "sampleIntervalMs": 1000,
+    "highFrequencyExitSampling": false,
+    "exportFormats": [
+      "jsonl",
+      "summaryJson"
+    ]
+  },
+  "vmExitAnalytics": {
+    "windowSeconds": 10,
+    "hotspotPercentThreshold": 70,
+    "exitRateWarningPerSecond": 50000,
+    "maxHandlerTimeWarningUs": 1000
+  },
+  "resourceMonitor": {
+    "trackHostCpu": true,
+    "trackVmProcessCpu": true,
+    "trackWorkingSet": true,
+    "trackDiskIo": true,
+    "trackNetworkIo": true,
+    "trackDisplayLatency": true,
+    "trackGuestReports": true
+  },
+  "latencyTracking": [
+    {
+      "channel": "diskRead",
+      "p95WarningMs": 10,
+      "p99FailureMs": 25
+    },
+    {
+      "channel": "diskWrite",
+      "p95WarningMs": 15,
+      "p99FailureMs": 35
+    },
+    {
+      "channel": "networkRx",
+      "p95WarningMs": 10,
+      "p99FailureMs": 25
+    },
+    {
+      "channel": "displayPresent",
+      "p95WarningMs": 33.3,
+      "p99FailureMs": 50
+    }
+  ],
+  "stressTests": [
+    {
+      "id": "stress.boot-shutdown.100",
+      "kind": "repeatedBootShutdown",
+      "iterations": 100,
+      "timeoutSeconds": 300,
+      "enabled": true
+    },
+    {
+      "id": "stress.crash-recovery.25",
+      "kind": "crashRecoveryLoop",
+      "iterations": 25,
+      "timeoutSeconds": 360,
+      "enabled": true
+    }
+  ],
+  "watchdogs": [
+    {
+      "id": "watchdog.heartbeat",
+      "condition": "noHeartbeat",
+      "timeoutSeconds": 30,
+      "action": "captureDiagnostics",
+      "enabled": true
+    },
+    {
+      "id": "watchdog.deadlock",
+      "condition": "deadlockSuspected",
+      "timeoutSeconds": 60,
+      "action": "blockRestartUntilReviewed",
+      "enabled": true
+    }
+  ],
+  "crashReports": {
+    "enabled": true,
+    "includeRecentEvents": true,
+    "includeMetricsSummary": true,
+    "includeScreenshots": true,
+    "includeRawGuestMemory": false
+  },
+  "leakDetection": {
+    "enabled": true,
+    "workingSetWarningBytes": 67108864,
+    "handleWarningCount": 512,
+    "runtimeFolderWarningBytes": 16777216
+  },
+  "reports": {
+    "generateAfterStressRun": true,
+    "generateAfterCrash": true,
+    "retainLastCount": 50,
+    "redactSensitiveData": true
+  }
+}

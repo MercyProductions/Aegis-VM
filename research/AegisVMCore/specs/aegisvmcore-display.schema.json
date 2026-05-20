@@ -1,0 +1,318 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/aegisvmcore-display.schema.json",
+  "title": "AegisVMCore Phase 15 Display Console Config",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schemaVersion",
+    "vmId",
+    "adapter",
+    "framebuffer",
+    "outputs",
+    "rendering",
+    "input",
+    "resize",
+    "fallbackConsole",
+    "diagnostics"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "const": "aegisvmcore.display.v0"
+    },
+    "vmId": {
+      "type": "string",
+      "minLength": 1
+    },
+    "adapter": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "model",
+        "fallbackModels",
+        "enableVirtioGpu2d",
+        "enable3dAcceleration"
+      ],
+      "properties": {
+        "model": {
+          "enum": [
+            "ramFramebuffer",
+            "virtioGpu2d",
+            "uefiGopFramebuffer",
+            "basicVgaFallback"
+          ]
+        },
+        "fallbackModels": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "ramFramebuffer",
+              "virtioGpu2d",
+              "uefiGopFramebuffer",
+              "basicVgaFallback"
+            ]
+          }
+        },
+        "enableVirtioGpu2d": {
+          "type": "boolean"
+        },
+        "enable3dAcceleration": {
+          "const": false
+        }
+      }
+    },
+    "framebuffer": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "width",
+        "height",
+        "format",
+        "bytesPerPixel",
+        "strideBytes",
+        "guestPhysicalAddress",
+        "dirtyTrackingEnabled"
+      ],
+      "properties": {
+        "width": {
+          "type": "integer",
+          "minimum": 640,
+          "maximum": 7680
+        },
+        "height": {
+          "type": "integer",
+          "minimum": 480,
+          "maximum": 4320
+        },
+        "format": {
+          "enum": [
+            "bgra32",
+            "rgba32",
+            "xrgb32"
+          ]
+        },
+        "bytesPerPixel": {
+          "const": 4
+        },
+        "strideBytes": {
+          "type": "integer",
+          "minimum": 2560
+        },
+        "guestPhysicalAddress": {
+          "type": "string",
+          "pattern": "^0x[0-9A-Fa-f]+$"
+        },
+        "dirtyTrackingEnabled": {
+          "type": "boolean"
+        }
+      }
+    },
+    "outputs": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 16,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "scanoutIndex",
+          "enabled",
+          "width",
+          "height",
+          "refreshRateHz",
+          "scalingMode"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scanoutIndex": {
+            "type": "integer",
+            "minimum": 0,
+            "maximum": 15
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "width": {
+            "type": "integer",
+            "minimum": 640,
+            "maximum": 7680
+          },
+          "height": {
+            "type": "integer",
+            "minimum": 480,
+            "maximum": 4320
+          },
+          "refreshRateHz": {
+            "type": "integer",
+            "minimum": 30,
+            "maximum": 240
+          },
+          "scalingMode": {
+            "enum": [
+              "integer",
+              "fit",
+              "fill",
+              "stretch",
+              "native"
+            ]
+          }
+        }
+      }
+    },
+    "rendering": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "hostBackend",
+        "uploadStrategy",
+        "presentVsync",
+        "coalesceDirtyRectangles"
+      ],
+      "properties": {
+        "hostBackend": {
+          "enum": [
+            "direct3d11",
+            "direct3d12Research",
+            "softwareFallback"
+          ]
+        },
+        "uploadStrategy": {
+          "enum": [
+            "dirtyRectTextureUpload",
+            "fullFrameUpload",
+            "softwareCopy"
+          ]
+        },
+        "presentVsync": {
+          "type": "boolean"
+        },
+        "coalesceDirtyRectangles": {
+          "type": "boolean"
+        }
+      }
+    },
+    "input": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "captureKeyboard",
+        "captureMouse",
+        "pointerMode",
+        "releaseShortcut",
+        "clipboardAware"
+      ],
+      "properties": {
+        "captureKeyboard": {
+          "type": "boolean"
+        },
+        "captureMouse": {
+          "type": "boolean"
+        },
+        "pointerMode": {
+          "enum": [
+            "absolute",
+            "relative",
+            "capturedRelative"
+          ]
+        },
+        "releaseShortcut": {
+          "type": "string",
+          "minLength": 1
+        },
+        "clipboardAware": {
+          "type": "boolean"
+        }
+      }
+    },
+    "resize": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "policy",
+        "minWidth",
+        "minHeight",
+        "maxWidth",
+        "maxHeight"
+      ],
+      "properties": {
+        "policy": {
+          "enum": [
+            "disabled",
+            "hostSuggests",
+            "guestConfirms",
+            "immediateForResearch"
+          ]
+        },
+        "minWidth": {
+          "type": "integer",
+          "minimum": 320
+        },
+        "minHeight": {
+          "type": "integer",
+          "minimum": 200
+        },
+        "maxWidth": {
+          "type": "integer",
+          "maximum": 7680
+        },
+        "maxHeight": {
+          "type": "integer",
+          "maximum": 4320
+        }
+      }
+    },
+    "fallbackConsole": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "serialEnabled",
+        "serialPort",
+        "textModeFallback"
+      ],
+      "properties": {
+        "serialEnabled": {
+          "type": "boolean"
+        },
+        "serialPort": {
+          "type": "string",
+          "minLength": 1
+        },
+        "textModeFallback": {
+          "type": "boolean"
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "trackFrameRate",
+        "trackDirtyRectangles",
+        "trackPresentLatency",
+        "trackInputEvents",
+        "trackFallbackActivation"
+      ],
+      "properties": {
+        "trackFrameRate": {
+          "type": "boolean"
+        },
+        "trackDirtyRectangles": {
+          "type": "boolean"
+        },
+        "trackPresentLatency": {
+          "type": "boolean"
+        },
+        "trackInputEvents": {
+          "type": "boolean"
+        },
+        "trackFallbackActivation": {
+          "type": "boolean"
+        }
+      }
+    }
+  }
+}

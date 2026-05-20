@@ -1,0 +1,15 @@
+<Solution>
+  <Folder Name="/src/" />
+  <Folder Name="/src/aegisvm-core/">
+    <Project Path="src/aegisvm-core/AegisVM.Core.csproj" />
+  </Folder>
+  <Folder Name="/src/aegisvm-host/">
+    <Project Path="src/aegisvm-host/AegisVM.Host.csproj" />
+  </Folder>
+  <Folder Name="/src/aegisvm-hv/">
+    <Project Path="src/aegisvm-hv/AegisVM.Backends.csproj" />
+  </Folder>
+  <Folder Name="/src/aegisvm-ui/">
+    <Project Path="src/aegisvm-ui/AegisVM.Desktop.csproj" />
+  </Folder>
+</Solution>

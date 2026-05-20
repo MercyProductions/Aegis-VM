@@ -1,0 +1,27 @@
+{
+  "schemaVersion": "aegisvmcore.linuxBoot.v0",
+  "bootProtocol": "x86-bzimage-direct",
+  "kernelPath": "C:\\Path\\To\\bzImage",
+  "initramfsPath": "C:\\Path\\To\\initramfs.cpio.gz",
+  "kernelCommandLine": "console=ttyS0,115200 earlyprintk=serial,ttyS0,115200 panic=-1 init=/init",
+  "guestMemoryMb": 256,
+  "bootParamsAddress": 28672,
+  "realModeSetupAddress": 65536,
+  "kernelLoadAddress": 1048576,
+  "commandLineAddress": 131072,
+  "initramfsLoadAddress": null,
+  "serial": {
+    "enabled": true,
+    "ioBase": 1016,
+    "irq": 4,
+    "baud": 115200
+  },
+  "timer": {
+    "mode": "pit-minimal",
+    "pitEnabled": true,
+    "localApicTimerEnabled": false
+  },
+  "enablePanicCapture": true,
+  "stopOnTripleFault": true
+}
+

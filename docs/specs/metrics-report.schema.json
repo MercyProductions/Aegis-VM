@@ -1,0 +1,367 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegisvm.local/schemas/metrics-report.schema.json",
+  "title": "Aegis VM Metrics Report",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "createdAt",
+    "appVersion",
+    "scope",
+    "summaries",
+    "samples",
+    "diagnosticsHistory",
+    "crashHistory",
+    "events"
+  ],
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0"
+    },
+    "createdAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "appVersion": {
+      "type": "string"
+    },
+    "scope": {
+      "type": "string"
+    },
+    "summaries": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/summary"
+      }
+    },
+    "samples": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/sample"
+      }
+    },
+    "diagnosticsHistory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/diagnostics"
+      }
+    },
+    "crashHistory": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/crash"
+      }
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/event"
+      }
+    }
+  },
+  "$defs": {
+    "summary": {
+      "type": "object",
+      "required": [
+        "vmId",
+        "vmName",
+        "backendId",
+        "currentState",
+        "totalUptime",
+        "currentSessionUptime",
+        "lastBootDuration",
+        "crashCount",
+        "sampleCount",
+        "averageCpuPercent",
+        "peakCpuPercent",
+        "averageMemoryPercent",
+        "peakMemoryPercent",
+        "peakDiskWriteMbps",
+        "peakNetworkMbps"
+      ],
+      "properties": {
+        "vmId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "vmName": {
+          "type": "string"
+        },
+        "backendId": {
+          "type": "string"
+        },
+        "currentState": {
+          "type": "string"
+        },
+        "totalUptime": {
+          "type": "string"
+        },
+        "currentSessionUptime": {
+          "type": "string"
+        },
+        "lastBootDuration": {
+          "type": "string"
+        },
+        "crashCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "lastCrashAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        },
+        "sampleCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "averageCpuPercent": {
+          "type": "number"
+        },
+        "peakCpuPercent": {
+          "type": "number"
+        },
+        "averageMemoryPercent": {
+          "type": "number"
+        },
+        "peakMemoryPercent": {
+          "type": "number"
+        },
+        "peakDiskWriteMbps": {
+          "type": "number"
+        },
+        "peakNetworkMbps": {
+          "type": "number"
+        },
+        "lastMetricAt": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date-time"
+        }
+      }
+    },
+    "sample": {
+      "type": "object",
+      "required": [
+        "vmId",
+        "vmName",
+        "backendId",
+        "state",
+        "timestamp",
+        "cpuUsagePercent",
+        "memoryUsagePercent",
+        "memoryUsedMb",
+        "assignedMemoryMb",
+        "cpuCount",
+        "diskReadMbps",
+        "diskWriteMbps",
+        "networkRxMbps",
+        "networkTxMbps"
+      ],
+      "properties": {
+        "vmId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "vmName": {
+          "type": "string"
+        },
+        "backendId": {
+          "type": "string"
+        },
+        "state": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "cpuUsagePercent": {
+          "type": "number"
+        },
+        "memoryUsagePercent": {
+          "type": "number"
+        },
+        "memoryUsedMb": {
+          "type": "integer"
+        },
+        "assignedMemoryMb": {
+          "type": "integer"
+        },
+        "cpuCount": {
+          "type": "integer"
+        },
+        "diskReadMbps": {
+          "type": "number"
+        },
+        "diskWriteMbps": {
+          "type": "number"
+        },
+        "networkRxMbps": {
+          "type": "number"
+        },
+        "networkTxMbps": {
+          "type": "number"
+        },
+        "bootProgress": {
+          "type": "string"
+        },
+        "lastError": {
+          "type": "string"
+        }
+      }
+    },
+    "diagnostics": {
+      "type": "object",
+      "required": [
+        "id",
+        "vmId",
+        "backendId",
+        "observedState",
+        "timestamp",
+        "severity",
+        "errorCount",
+        "warningCount",
+        "infoCount",
+        "hasRunningProcess",
+        "bootTimeoutDetected",
+        "summary"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "vmId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "backendId": {
+          "type": "string"
+        },
+        "observedState": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "severity": {
+          "type": "string"
+        },
+        "errorCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "warningCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "infoCount": {
+          "type": "integer",
+          "minimum": 0
+        },
+        "processId": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "hasRunningProcess": {
+          "type": "boolean"
+        },
+        "bootTimeoutDetected": {
+          "type": "boolean"
+        },
+        "summary": {
+          "type": "string"
+        }
+      }
+    },
+    "crash": {
+      "type": "object",
+      "required": [
+        "id",
+        "vmId",
+        "backendId",
+        "timestamp",
+        "kind",
+        "message",
+        "logTail"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "vmId": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "backendId": {
+          "type": "string"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "kind": {
+          "type": "string"
+        },
+        "message": {
+          "type": "string"
+        },
+        "exitCode": {
+          "type": [
+            "integer",
+            "null"
+          ]
+        },
+        "logTail": {
+          "type": "string"
+        }
+      }
+    },
+    "event": {
+      "type": "object",
+      "required": [
+        "id",
+        "timestamp",
+        "category",
+        "name",
+        "detail"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "format": "uuid"
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "vmId": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "uuid"
+        },
+        "category": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

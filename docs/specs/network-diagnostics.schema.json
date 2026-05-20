@@ -1,0 +1,90 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://aegis.local/schemas/network-diagnostics.schema.json",
+  "title": "AegisVM Network Diagnostics Report",
+  "type": "object",
+  "required": [
+    "vmId",
+    "vmName",
+    "mode",
+    "networkProfileName",
+    "adapterModel",
+    "dhcpEnabled",
+    "dnsEnabled",
+    "checkedAt",
+    "items"
+  ],
+  "properties": {
+    "vmId": {
+      "type": "string",
+      "format": "uuid"
+    },
+    "vmName": {
+      "type": "string"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "nat",
+        "hostOnly",
+        "internal",
+        "bridged",
+        "disabled"
+      ]
+    },
+    "networkProfileName": {
+      "type": "string"
+    },
+    "adapterModel": {
+      "type": "string",
+      "enum": [
+        "e1000",
+        "virtioNet",
+        "rtl8139",
+        "vmXnet3"
+      ]
+    },
+    "dhcpEnabled": {
+      "type": "boolean"
+    },
+    "dnsEnabled": {
+      "type": "boolean"
+    },
+    "checkedAt": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "status",
+          "code",
+          "message",
+          "recovery"
+        ],
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "unknown",
+              "pass",
+              "warning",
+              "fail"
+            ]
+          },
+          "code": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "recovery": {
+            "type": "string"
+          }
+        }
+      }
+    }
+  }
+}
